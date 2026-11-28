@@ -130,3 +130,4 @@ Acercamientos por frase (jump cuts) alternando 1.0 / 1.12–1.14, con empujoncit
 - Que un reel nuevo se vea igual al anterior.
 - Subtítulos con cajas de color o efectos que compiten con los gráficos.
 - Stickers encima de ella (siempre detrás de su silueta).
+- Demasiados cortes muy rápidos (reel 03 v1 tenía 30+ en 34 s): máximo ~1 corte cada 2 s, sin ráfagas de cortes de menos de 1 s; barrido solo al abrir una sección.
