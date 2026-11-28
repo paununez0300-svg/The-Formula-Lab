@@ -1,0 +1,349 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><title>10 hooks que sí funcionan · the formulab</title><style>
+@font-face {font-family:'IT';font-weight:300;src:url(fonts/inter-tight-latin-300-normal.woff2)}
+@font-face {font-family:'IT';font-weight:400;src:url(fonts/inter-tight-latin-400-normal.woff2)}
+@font-face {font-family:'IT';font-weight:700;src:url(fonts/inter-tight-latin-700-normal.woff2)}
+@font-face {font-family:'IT';font-weight:800;src:url(fonts/inter-tight-latin-800-normal.woff2)}
+@font-face {font-family:'IT';font-weight:400;src:url(fonts/inter-tight-latin-ext-400-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF}
+@font-face {font-family:'CV';font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2)}
+@page {size:1080px 1350px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IT',Helvetica,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:1080px;height:1350px;position:relative;overflow:hidden;padding:84px 84px 120px;page-break-after:always;break-after:page}
+.claro{background:#FAF7F9;color:#19191E} .oscuro{background:#19191E;color:#fff} .magenta-bg{background:#EF18D6;color:#19191E}
+.pill{display:inline-block;font-weight:700;font-size:21px;letter-spacing:4px;padding:11px 24px;border-radius:40px;text-transform:uppercase}
+.pill.lima{background:#C8F026;color:#19191E} .pill.magenta{background:#EF18D6;color:#19191E} .oscuro-pill{background:#19191E;color:#C8F026}
+h1,h2{font-weight:800;letter-spacing:-.045em;line-height:.95}
+h2{font-size:76px;margin:30px 0 22px} h2.h-sm{font-size:60px} .blanco{color:#fff}
+h3{font-weight:800;font-size:30px;letter-spacing:-.02em;margin-bottom:14px}
+.mano{font-family:'CV',cursive;font-weight:700;letter-spacing:0;display:inline-block;transform:rotate(-3deg)}
+.mano.grande{font-size:68px;margin:6px 0 18px} .mano.enorme{font-size:96px;margin:4px 0 26px}
+.lead{font-size:29px;line-height:1.38;max-width:860px;margin-bottom:28px} .claro-txt{color:#e9e6ea}
+.pie{position:absolute;left:84px;right:84px;bottom:46px;display:flex;justify-content:space-between;font-size:19px;letter-spacing:1px;font-weight:700}
+.pie.claro{color:#5E5E68} .pie.oscuro{color:#8b8b96} .pie span:last-child{color:#EF18D6}
+.tubo{display:block}
+.burb{border-radius:50%}
+/* portada */
+.portada{padding-top:72px} .portada .logo{width:330px;display:block;margin-bottom:120px}
+.h-portada{font-size:150px;margin-top:30px;letter-spacing:-.055em}
+.sub{font-size:32px;line-height:1.35;max-width:540px;color:#3a3a42}
+.portada-tubos{position:absolute;right:60px;bottom:90px;display:flex;gap:10px;align-items:flex-end}
+.portada-burbujas{position:absolute;right:120px;bottom:520px}
+.sello-mini{position:absolute;left:84px;bottom:90px;font-family:'CV';font-weight:700;font-size:44px;color:#EF18D6;transform:rotate(-3deg);line-height:1}
+/* flujo */
+.flujo{display:flex;align-items:center;gap:14px;margin:34px 0 22px}
+.fbox{flex:1;border:2.5px solid #3a3a44;border-radius:26px;padding:26px 24px;display:flex;flex-direction:column;gap:6px}
+.fbox .fn,.pasos-cierre .fn{font-weight:800;color:#C8F026;font-size:24px;letter-spacing:2px} .fbox b{font-size:40px;letter-spacing:-.03em} .fbox span:last-child{font-size:23px;color:#bdbac0}
+.flecha{font-size:40px;color:#EF18D6;font-weight:800}
+.resultado{background:#C8F026;color:#19191E;border-radius:26px;padding:22px 30px;font-size:40px;font-weight:800;letter-spacing:-.03em;margin-bottom:40px}
+.resultado .mano{font-size:48px;margin-right:10px}
+.como-leer{background:#24242b;border-radius:26px;padding:30px 34px}
+/* listas */
+ul.puntos{list-style:none} ul.puntos li{font-size:24px;line-height:1.35;padding-left:30px;position:relative;margin-bottom:12px}
+ul.puntos li:before{content:'';position:absolute;left:0;top:11px;width:13px;height:13px;border-radius:50%;background:#EF18D6}
+ol.pasos{list-style:none} ol.pasos li{display:flex;gap:14px;font-size:24px;line-height:1.32;margin-bottom:11px}
+ol.pasos .n{flex:none;width:36px;height:36px;border-radius:50%;background:#C8F026;color:#19191E;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;margin-top:-2px}
+/* fórmula A */
+.h-formula{font-size:150px;margin-top:34px;letter-spacing:-.055em}
+.deco-tubo{position:absolute;right:96px;top:120px}
+.cols{display:grid;grid-template-columns:1fr 1.15fr;gap:22px}
+.card-osc{background:#24242b;border-radius:26px;padding:30px 28px} .card-osc h3{color:#C8F026}
+/* fórmula B */
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.idea{background:#fff;border:2px solid #ece6ec;border-radius:20px;padding:16px 20px;display:flex;gap:14px;align-items:flex-start;font-size:23px;line-height:1.28;min-height:92px}
+.idea .in{font-weight:800;color:#EF18D6;font-size:22px;flex:none;margin-top:1px}
+.errores{background:#19191E;color:#fff;border-radius:26px;padding:28px 32px} .errores h3{color:#C8F026}
+ul.tachas{list-style:none} ul.tachas li{font-size:23px;line-height:1.32;padding-left:40px;position:relative;margin-bottom:10px}
+ul.tachas li:before{content:'×';position:absolute;left:0;top:-6px;font-weight:800;font-size:34px;color:#EF18D6}
+.dm{position:absolute;right:84px;top:92px;transform:rotate(3deg)} .dm span{display:block;background:#fff;border-radius:34px 34px 34px 8px;padding:16px 26px;font-weight:700;font-size:26px;box-shadow:0 10px 30px rgba(25,25,30,.15)}
+/* error */
+.chips-error{display:flex;flex-wrap:wrap;gap:18px 20px;margin:14px 0 36px}
+.chip{background:#19191E;color:#fff;font-weight:700;font-size:34px;letter-spacing:-.02em;padding:14px 30px 18px;border-radius:22px;position:relative}
+.chip.tachado{color:#a9a7ad} .chip.tachado:after{content:'';position:absolute;left:18px;right:18px;top:50%;height:7px;margin-top:-2px;border-radius:7px;background:#EF18D6;transform:rotate(-2deg)}
+.cita{font-size:42px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:8px 0 38px} .cita .mano{font-size:52px}
+.dejar{background:#fff;border:2px solid #ece6ec;border-radius:26px;padding:28px 32px}
+/* calendario */
+.semana{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:12px}
+.dia{border-radius:24px;background:#fff;border:2px solid #ece6ec;padding:22px 22px;display:flex;flex-direction:column;gap:4px}
+.dia.acento{background:#EF18D6;border-color:#EF18D6} .dn{font-family:'CV';font-weight:700;font-size:40px;color:#EF18D6} .dia.acento .dn{color:#19191E}
+.df{font-weight:800;font-size:28px;letter-spacing:-.02em} .dp{font-size:20px;color:#5E5E68;line-height:1.25} .dia.acento .dp{color:#19191E}
+.mt{margin-top:26px}
+table.mes{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:21px}
+table.mes th{text-align:left;font-size:18px;letter-spacing:1.5px;text-transform:uppercase;color:#5E5E68;padding:0 12px}
+table.mes td{background:#fff;padding:14px 12px;line-height:1.25} table.mes td:first-child{background:#C8F026;font-weight:800;border-radius:14px 0 0 14px;white-space:nowrap} table.mes td:last-child{border-radius:0 14px 14px 0}
+.tips2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px} .tips2>div{background:#19191E;color:#fff;border-radius:24px;padding:24px 26px} .tips2 h3{color:#C8F026;font-size:26px} .tips2 p{font-size:21px;line-height:1.35}
+/* grabar */
+.grid6{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gcard{background:#24242b;border-radius:24px;padding:24px 24px 14px} .gcard h3{color:#C8F026;font-size:27px} .gcard ul.puntos li{font-size:21.5px;margin-bottom:9px}
+.st-mano{position:absolute;right:40px;top:40px;width:200px;transform:rotate(8deg)}
+/* hooks */
+.hooks{display:grid;grid-template-columns:1fr;gap:16px}
+.hook{background:#fff;border:2px solid #ece6ec;border-radius:24px;padding:22px 28px} .hook .pill{font-size:18px;padding:8px 18px;margin-bottom:10px}
+.hook p{font-size:24px;line-height:1.3;font-weight:700;letter-spacing:-.01em;margin:6px 0}
+/* captions */
+.captions{display:grid;gap:12px;margin-bottom:22px} .cap{background:#fff;border:2px solid #ece6ec;border-radius:22px;padding:18px 24px;font-size:22px;line-height:1.33}
+.cap b{display:block;font-family:'CV';font-size:36px;color:#EF18D6;margin-bottom:2px}
+.check{background:#19191E;color:#fff;border-radius:26px;padding:26px 30px} .check h3{color:#C8F026}
+.check ul{list-style:none;columns:2;column-gap:28px} .check li{font-size:20px;line-height:1.3;display:flex;gap:12px;margin-bottom:12px;break-inside:avoid}
+.check .box{flex:none;width:24px;height:24px;border:3px solid #C8F026;border-radius:6px;margin-top:1px}
+/* cierre */
+.h-cierre{font-size:122px;margin-top:34px;letter-spacing:-.055em}
+.pasos-cierre{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:10px 0 28px}
+.pasos-cierre>div{background:#19191E;color:#fff;border-radius:24px;padding:24px 22px} .pasos-cierre b{display:block;font-size:32px;letter-spacing:-.03em;margin:6px 0 8px} .pasos-cierre p{font-size:21px;line-height:1.3;color:#dcd9de}
+.cta{display:inline-block;background:#C8F026;color:#19191E;font-weight:800;font-size:40px;letter-spacing:-.03em;padding:20px 36px;border-radius:50px}
+.logo-card{position:absolute;left:84px;right:84px;bottom:70px;background:#FAF7F9;border-radius:28px;padding:30px 36px;display:flex;align-items:center;gap:30px}
+.logo-card img{width:300px} .logo-card span{font-family:'CV';font-weight:700;font-size:40px;color:#EF18D6;line-height:1.05;transform:rotate(-2deg)}
+.cierre-tubo{position:absolute;right:110px;top:800px}
+
+.hueco{font-family:'CV';font-weight:700;color:#EF18D6;font-size:1.12em;letter-spacing:0;padding:0 4px}
+.p-osc{font-size:24px;line-height:1.38;color:#e9e6ea} .lima-t{color:#C8F026;margin-top:6px}
+.capas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px} .capas>div{background:#24242b;border-radius:22px;padding:22px 20px}
+.capas .fn{font-weight:800;color:#C8F026;font-size:22px;letter-spacing:2px} .capas b{display:block;font-size:30px;letter-spacing:-.03em;margin:6px 0 8px} .capas p{font-size:20px;line-height:1.32;color:#cfccd2}
+.indice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.idx{background:#fff;border:2px solid #ece6ec;border-radius:20px;padding:18px 22px;display:flex;flex-direction:column;gap:2px}
+.idx .in{font-weight:800;color:#EF18D6;font-size:22px} .idx b{font-size:34px;letter-spacing:-.03em} .idx .im{font-family:'CV';font-weight:700;font-size:28px;color:#5E5E68}
+.hk-top{display:flex;justify-content:space-between;align-items:flex-start}
+.hk-num{font-weight:800;font-size:170px;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:4px #EF18D6;margin-top:-12px}
+.h-hook{font-size:92px;letter-spacing:-.055em;margin-top:-30px;max-width:700px;line-height:.95}
+.formula{background:#C8F026;color:#19191E;border-radius:26px;padding:24px 30px 28px;font-weight:800;font-size:46px;letter-spacing:-.03em;line-height:1.12;margin-bottom:20px}
+.formula .fl{display:block;font-size:18px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-weight:700}
+.formula .hueco{color:#B0109F}
+.porque{font-size:25.5px;line-height:1.4;margin-bottom:20px} .porque.oscuro{color:#e4e1e6} .porque b{color:#EF18D6}
+.ejs{display:grid;gap:10px;margin-bottom:16px}
+.ej{border-radius:18px;padding:18px 22px;display:flex;gap:16px;align-items:baseline} .ej.oscuro{background:#24242b} .ej.claro{background:#fff;border:2px solid #ece6ec}
+.ejl{flex:none;width:170px;font-family:'CV';font-weight:700;font-size:30px;color:#EF18D6;line-height:1} .ej p{font-size:24.5px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mini{border-radius:20px;padding:18px 22px} .mini.oscuro{background:#24242b} .mini.claro{background:#fff;border:2px solid #ece6ec}
+.mini h4{font-weight:800;font-size:25px;letter-spacing:-.01em;margin-bottom:6px;color:#C8F026} .mini.claro h4{color:#B0109F}
+.mini.cuid h4:before{content:'× ';color:#EF18D6} .mini p{font-size:22px;line-height:1.34} .mini.oscuro p{color:#dcd9de}
+.elegir td{font-size:23px} .elegir td:first-child{white-space:normal;width:38%}
+.check.grande li{font-size:24px;margin-bottom:16px} .check.grande ul{columns:1}
+.bonus{list-style:none;columns:2;column-gap:20px} .bonus li{break-inside:avoid;background:#fff;border:2px solid #ece6ec;border-radius:16px;padding:13px 16px;margin-bottom:10px;font-size:21px;font-weight:700;line-height:1.25;display:flex;gap:10px}
+.bonus .in{color:#EF18D6;font-weight:800;flex:none}
+</style></head><body>
+<section class='pg claro portada'>
+  <img class='logo' src='img/logo.png'>
+  <div class='pill lima'>GUÍA GRATIS · PARA TU NEGOCIO</div>
+  <h1 class='h-portada' style='font-size:128px'>10 hooks<br>que sí funcionan</h1>
+  <div class='mano' style='color:#EF18D6;font-size:74px;margin:8px 0 26px'>para que no te pasen de largo</div>
+  <p class='sub'>Las 10 fórmulas para los primeros 2 segundos, con ejemplos listos para restaurantes, marcas personales y servicios.</p>
+  <div class='portada-tubos'><svg class='tubo' width='130' height='390' viewBox='0 0 130 390' style='transform:rotate(-10deg)'><defs><clipPath id='c130-100.4'><path d='M26.0 34 L26.0 340 Q26.0 382 65.0 382 Q104.0 382 104.0 340 L104.0 34 Z'/></clipPath></defs><g clip-path='url(#c130-100.4)'><path d='M0 232.0 Q32.5 222.0 65.0 232.0 T130 232.0 L130 390 L0 390 Z' fill='#EF18D6'/><circle cx='54.6' cy='330' r='7.8' fill='#19191E'/><circle cx='78.0' cy='280' r='5.85' fill='#19191E'/></g><path d='M26.0 34 L26.0 340 Q26.0 382 65.0 382 Q104.0 382 104.0 340 L104.0 34' stroke='#19191E' stroke-width='11.7' fill='none' stroke-linejoin='round'/><rect x='10.4' y='14' width='109.2' height='26.0' rx='13.0' stroke='#19191E' stroke-width='11.7' fill='none'/></svg><svg class='tubo' width='130' height='390' viewBox='0 0 130 390' style='transform:rotate(0deg)'><defs><clipPath id='c13000.7'><path d='M26.0 34 L26.0 340 Q26.0 382 65.0 382 Q104.0 382 104.0 340 L104.0 34 Z'/></clipPath></defs><g clip-path='url(#c13000.7)'><path d='M0 136.0 Q32.5 126.0 65.0 136.0 T130 136.0 L130 390 L0 390 Z' fill='#C8F026'/><circle cx='54.6' cy='330' r='7.8' fill='#19191E'/><circle cx='78.0' cy='280' r='5.85' fill='#19191E'/></g><path d='M26.0 34 L26.0 340 Q26.0 382 65.0 382 Q104.0 382 104.0 340 L104.0 34' stroke='#19191E' stroke-width='11.7' fill='none' stroke-linejoin='round'/><rect x='10.4' y='14' width='109.2' height='26.0' rx='13.0' stroke='#19191E' stroke-width='11.7' fill='none'/></svg><svg class='tubo' width='130' height='390' viewBox='0 0 130 390' style='transform:rotate(12deg)'><defs><clipPath id='c130120.9'><path d='M26.0 34 L26.0 340 Q26.0 382 65.0 382 Q104.0 382 104.0 340 L104.0 34 Z'/></clipPath></defs><g clip-path='url(#c130120.9)'><path d='M0 72.0 Q32.5 62.0 65.0 72.0 T130 72.0 L130 390 L0 390 Z' fill='#EF18D6'/><circle cx='54.6' cy='330' r='7.8' fill='#19191E'/><circle cx='78.0' cy='280' r='5.85' fill='#19191E'/></g><path d='M26.0 34 L26.0 340 Q26.0 382 65.0 382 Q104.0 382 104.0 340 L104.0 34' stroke='#19191E' stroke-width='11.7' fill='none' stroke-linejoin='round'/><rect x='10.4' y='14' width='109.2' height='26.0' rx='13.0' stroke='#19191E' stroke-width='11.7' fill='none'/></svg></div>
+  <div class='portada-burbujas'><div class='burb' style='width:46px;height:46px;border:7px solid #EF18D6'></div><div class='burb' style='width:26px;height:26px;background:#C8F026;margin-left:60px;margin-top:-10px'></div><div class='burb' style='width:16px;height:16px;border:4px solid #19191E;margin-left:20px;margin-top:6px'></div></div>
+  <div class='sello-mini'>grabado con celular,<br>sin superproducción</div>
+</section>
+<section class='pg oscuro'>
+  <div class='pill lima'>ANTES DE EMPEZAR</div>
+  <h2 class='blanco'>el hook decide si te ven <span class='mano' style='color:#EF18D6'>o te pasan de largo</span></h2>
+  <p class='lead claro-txt'>El hook es lo primero que alguien ve, lee y escucha de tu video. En un feed donde todo compite por un segundo de atención, si los primeros 2 segundos no enganchan, el resto no existe.</p>
+  <div class='card-osc' style='margin-bottom:22px'>
+    <h3>lo que mide Instagram</h3>
+    <p class='p-osc'>En 2025, Adam Mosseri, director de Instagram, dijo que las tres señales que más pesan para recomendar un reel son el <b>tiempo de visualización</b>, los <b>likes por alcance</b> y los <b>envíos por alcance</b> (cuánta gente lo manda a alguien más). Un buen hook mueve la primera: si se quedan, el video llega a más gente.</p>
+  </div>
+  <h3 class='lima-t'>un hook tiene 3 capas (usa las 3 a la vez)</h3>
+  <div class='capas'>
+    <div><span class='fn'>01</span><b>lo que se ve</b><p>La toma más fuerte en el segundo 0: movimiento, un close-up, tu cara a cámara. Sin logo ni intro.</p></div>
+    <div><span class='fn'>02</span><b>lo que se lee</b><p>Texto arriba desde el primer cuadro. Mucha gente ve sin sonido: el texto tiene que entenderse solo.</p></div>
+    <div><span class='fn'>03</span><b>lo que se escucha</b><p>Tu primera frase ya es el hook. Nada de "hola, ¿cómo están?".</p></div>
+  </div>
+  <div class='pie oscuro'><span>the formulab</span><span>10 hooks que sí funcionan</span><span>02</span></div>
+</section>
+<section class='pg claro'>
+  <div class='pill magenta'>LOS 10 HOOKS</div>
+  <h2>escoge uno, <span class='mano' style='color:#EF18D6'>rellena los huecos</span> y graba</h2>
+  <p class='lead'>Cada hook trae su fórmula con huecos <span class='hueco'>[así]</span>, por qué funciona, tres ejemplos (restaurante, marca personal y servicio), cómo se ve en pantalla y un cuidado.</p>
+  <div class='indice'><div class='idx'><span class='in'>01</span><b>el error</b><span class='im'>deja de hacer esto</span></div><div class='idx'><span class='in'>02</span><b>lo que nadie dice</b><span class='im'>la brecha de curiosidad</span></div><div class='idx'><span class='in'>03</span><b>la lista con remate</b><span class='im'>y el último es el que casi nadie nota</span></div><div class='idx'><span class='in'>04</span><b>el llamado</b><span class='im'>esto es para ti</span></div><div class='idx'><span class='in'>05</span><b>resultado primero</b><span class='im'>empieza por el final</span></div><div class='idx'><span class='in'>06</span><b>la opinión impopular</b><span class='im'>lo contrario a lo que todos dicen</span></div><div class='idx'><span class='in'>07</span><b>el POV</b><span class='im'>la escena que todos vivieron</span></div><div class='idx'><span class='in'>08</span><b>la pregunta que duele</b><span class='im'>la pregunta que ya se hicieron</span></div><div class='idx'><span class='in'>09</span><b>el dato concreto</b><span class='im'>números, horas, lugares</span></div><div class='idx'><span class='in'>10</span><b>en medio de la historia</b><span class='im'>empieza cuando ya pasó algo</span></div></div>
+  <div class='pie claro'><span>the formulab</span><span>10 hooks que sí funcionan</span><span>03</span></div>
+</section>
+<section class='pg oscuro hookpg'>
+  <div class='hk-top'><div class='pill lima'>HOOK N.º 01</div><span class='hk-num'>01</span></div>
+  <h1 class='h-hook'>el error</h1>
+  <div class='mano' style='color:#EF18D6;font-size:60px;margin:2px 0 18px'>deja de hacer esto</div>
+  <div class='formula'><span class='fl'>la fórmula</span>deja de <span class='hueco'>hacer X</span> si quieres <span class='hueco'>resultado</span></div>
+  <p class='porque oscuro'><b>Por qué funciona.</b> Perder nos pesa más que ganar: un error que quizá estás cometiendo detiene el pulgar más rápido que un consejo. Además pone a quien ve en el centro: "¿lo estoy haciendo yo?".</p>
+  <div class='ejs'><div class='ej oscuro'><span class='ejl'>restaurante</span><p>“Deja de subir fotos de tu menú si quieres que te escriban para reservar.”</p></div><div class='ej oscuro'><span class='ejl'>marca personal</span><p>“Deja de decir "en este video te voy a enseñar" si quieres que te vean completo.”</p></div><div class='ej oscuro'><span class='ejl'>servicio</span><p>“Deja de mandar cotizaciones por PDF si quieres cerrar más ventas.”</p></div></div>
+  <div class='duo'>
+    <div class='mini oscuro'><h4>cómo se ve en pantalla</h4><p>Tú a cámara, señalando o negando con la mano. Texto arriba: "deja de [X]" con [X] tachado.</p></div>
+    <div class='mini oscuro cuid'><h4>cuidado</h4><p>Que el error sea real y común. Si nadie lo comete, nadie se identifica.</p></div>
+  </div>
+  <div class='pie oscuro'><span>the formulab</span><span>10 hooks que sí funcionan</span><span>04</span></div>
+</section>
+<section class='pg claro hookpg'>
+  <div class='hk-top'><div class='pill lima'>HOOK N.º 02</div><span class='hk-num'>02</span></div>
+  <h1 class='h-hook'>lo que nadie dice</h1>
+  <div class='mano' style='color:#EF18D6;font-size:60px;margin:2px 0 18px'>la brecha de curiosidad</div>
+  <div class='formula'><span class='fl'>la fórmula</span>lo que nadie te dice de <span class='hueco'>tema</span></div>
+  <p class='porque claro'><b>Por qué funciona.</b> Abre un hueco entre lo que la persona sabe y lo que quiere saber. El psicólogo George Loewenstein describió la curiosidad como una incomodidad leve que queremos resolver: la única forma de cerrar ese hueco es quedarse.</p>
+  <div class='ejs'><div class='ej claro'><span class='ejl'>restaurante</span><p>“Lo que nadie te dice de abrir un restaurante: el primer año no se vende comida, se vende confianza.”</p></div><div class='ej claro'><span class='ejl'>marca personal</span><p>“Lo que nadie te dice de emprender a los 25.”</p></div><div class='ej claro'><span class='ejl'>servicio</span><p>“Lo que nadie te dice antes de contratar a un fotógrafo de bodas.”</p></div></div>
+  <div class='duo'>
+    <div class='mini claro'><h4>cómo se ve en pantalla</h4><p>Plano cerrado, voz baja, como quien cuenta un secreto. Texto: la frase completa.</p></div>
+    <div class='mini claro cuid'><h4>cuidado</h4><p>Cumple la promesa en los primeros segundos después del hook; si el "secreto" es obvio, se siente engaño.</p></div>
+  </div>
+  <div class='pie claro'><span>the formulab</span><span>10 hooks que sí funcionan</span><span>05</span></div>
+</section>
+<section class='pg oscuro hookpg'>
+  <div class='hk-top'><div class='pill lima'>HOOK N.º 03</div><span class='hk-num'>03</span></div>
+  <h1 class='h-hook'>la lista con remate</h1>
+  <div class='mano' style='color:#EF18D6;font-size:60px;margin:2px 0 18px'>y el último es el que casi nadie nota</div>
+  <div class='formula'><span class='fl'>la fórmula</span><span class='hueco'>número</span> <span class='hueco'>cosas</span> que <span class='hueco'>resultado</span>, y la <span class='hueco'>última</span> es la que casi nadie nota</div>
+  <p class='porque oscuro'><b>Por qué funciona.</b> El número le dice al cerebro cuánto va a tardar (y que vale la pena). El remate deja un ciclo abierto hasta el final: subes el tiempo de visualización, una de las señales que más pesan en Reels.</p>
+  <div class='ejs'><div class='ej oscuro'><span class='ejl'>restaurante</span><p>“3 platillos que tienes que pedir aquí, y el tercero casi nadie lo conoce.”</p></div><div class='ej oscuro'><span class='ejl'>marca personal</span><p>“3 cosas que hacen que tu contenido se sienta anuncio, y la tercera casi nadie la nota.”</p></div><div class='ej oscuro'><span class='ejl'>servicio</span><p>“4 señales de que tu web está espantando clientes, y la última es la peor.”</p></div></div>
+  <div class='duo'>
+    <div class='mini oscuro'><h4>cómo se ve en pantalla</h4><p>Número grande en pantalla que se va llenando (1/3, 2/3, 3/3). Cada punto con su título.</p></div>
+    <div class='mini oscuro cuid'><h4>cuidado</h4><p>Guarda de verdad lo mejor para el final y numera en pantalla: si se pierden, se van.</p></div>
+  </div>
+  <div class='pie oscuro'><span>the formulab</span><span>10 hooks que sí funcionan</span><span>06</span></div>
+</section>
+<section class='pg claro hookpg'>
+  <div class='hk-top'><div class='pill lima'>HOOK N.º 04</div><span class='hk-num'>04</span></div>
+  <h1 class='h-hook'>el llamado</h1>
+  <div class='mano' style='color:#EF18D6;font-size:60px;margin:2px 0 18px'>esto es para ti</div>
+  <div class='formula'><span class='fl'>la fórmula</span>si tienes <span class='hueco'>negocio / situación</span> y <span class='hueco'>problema</span>, esto es para ti</div>
+  <p class='porque claro'><b>Por qué funciona.</b> Escuchar algo que nos describe exactamente nos hace voltear (como cuando oyes tu nombre en una fiesta). Filtra a tu cliente ideal y le dice "te estoy hablando a ti".</p>
+  <div class='ejs'><div class='ej claro'><span class='ejl'>restaurante</span><p>“Si tienes un restaurante y neta no sabes qué subir, esto es para ti.”</p></div><div class='ej claro'><span class='ejl'>marca personal</span><p>“Si llevas meses subiendo contenido y nadie te escribe, esto es para ti.”</p></div><div class='ej claro'><span class='ejl'>servicio</span><p>“Si das clases y todos te preguntan precio y desaparecen, esto es para ti.”</p></div></div>
+  <div class='duo'>
+    <div class='mini claro'><h4>cómo se ve en pantalla</h4><p>Tú mirando directo a la lente. Texto arriba con el "si tienes…" y una etiqueta de a quién va.</p></div>
+    <div class='mini claro cuid'><h4>cuidado</h4><p>Entre más específico, mejor: "si tienes una taquería" gana a "si tienes un negocio".</p></div>
+  </div>
+  <div class='pie claro'><span>the formulab</span><span>10 hooks que sí funcionan</span><span>07</span></div>
+</section>
+<section class='pg oscuro hookpg'>
+  <div class='hk-top'><div class='pill lima'>HOOK N.º 05</div><span class='hk-num'>05</span></div>
+  <h1 class='h-hook'>resultado primero</h1>
+  <div class='mano' style='color:#EF18D6;font-size:60px;margin:2px 0 18px'>empieza por el final</div>
+  <div class='formula'><span class='fl'>la fórmula</span>así quedó <span class='hueco'>resultado</span>… y así lo hicimos</div>
+  <p class='porque oscuro'><b>Por qué funciona.</b> Enseñas la recompensa antes del proceso: quien ve ya sabe por qué quedarse. Es el formato de "detrás de cámaras" que más se comparte, y los envíos son otra de las señales que más pesan.</p>
+  <div class='ejs'><div class='ej oscuro'><span class='ejl'>restaurante</span><p>“Así sale nuestro pan de las 7 am… y esto pasó desde las 4.”</p></div><div class='ej oscuro'><span class='ejl'>marca personal</span><p>“Este reel tuvo más mensajes que todo mi mes… y lo grabé con el celular en 10 minutos.”</p></div><div class='ej oscuro'><span class='ejl'>servicio</span><p>“Así quedó la cocina de Ana… y así estaba hace 3 semanas.”</p></div></div>
+  <div class='duo'>
+    <div class='mini oscuro'><h4>cómo se ve en pantalla</h4><p>La toma más espectacular en el segundo 0, sin intro. Luego corte al inicio del proceso.</p></div>
+    <div class='mini oscuro cuid'><h4>cuidado</h4><p>La primera toma tiene que ser la mejor de todo el video, no una cualquiera.</p></div>
+  </div>
+  <div class='pie oscuro'><span>the formulab</span><span>10 hooks que sí funcionan</span><span>08</span></div>
+</section>
+<section class='pg claro hookpg'>
+  <div class='hk-top'><div class='pill lima'>HOOK N.º 06</div><span class='hk-num'>06</span></div>
+  <h1 class='h-hook'>la opinión impopular</h1>
+  <div class='mano' style='color:#EF18D6;font-size:60px;margin:2px 0 18px'>lo contrario a lo que todos dicen</div>
+  <div class='formula'><span class='fl'>la fórmula</span>opinión impopular: <span class='hueco'>creencia común</span> no <span class='hueco'>funciona / es cierta</span></div>
+  <p class='porque claro'><b>Por qué funciona.</b> Rompe el patrón: todos dicen lo mismo y tú no. Genera curiosidad en quien está de acuerdo y conversación en quien no, y los comentarios también cuentan.</p>
+  <div class='ejs'><div class='ej claro'><span class='ejl'>restaurante</span><p>“Opinión impopular: las promociones no llenan tu restaurante.”</p></div><div class='ej claro'><span class='ejl'>marca personal</span><p>“Opinión impopular: no necesitas subir todos los días.”</p></div><div class='ej claro'><span class='ejl'>servicio</span><p>“Opinión impopular: bajar tus precios no te trae mejores clientes.”</p></div></div>
+  <div class='duo'>
+    <div class='mini claro'><h4>cómo se ve en pantalla</h4><p>Tú con cara seria o una pausa antes de hablar. Texto: "opinión impopular:" en una etiqueta.</p></div>
+    <div class='mini claro cuid'><h4>cuidado</h4><p>Defiéndela con argumentos. Polémica sin sustento se siente de relleno.</p></div>
+  </div>
+  <div class='pie claro'><span>the formulab</span><span>10 hooks que sí funcionan</span><span>09</span></div>
+</section>
+<section class='pg oscuro hookpg'>
+  <div class='hk-top'><div class='pill lima'>HOOK N.º 07</div><span class='hk-num'>07</span></div>
+  <h1 class='h-hook'>el POV</h1>
+  <div class='mano' style='color:#EF18D6;font-size:60px;margin:2px 0 18px'>la escena que todos vivieron</div>
+  <div class='formula'><span class='fl'>la fórmula</span>POV: <span class='hueco'>situación muy específica que vive tu cliente</span></div>
+  <p class='porque oscuro'><b>Por qué funciona.</b> Pone a quien ve dentro de una escena que reconoce al instante. Lo identificable se comparte ("este eres tú") y eso es justo lo que el algoritmo premia.</p>
+  <div class='ejs'><div class='ej oscuro'><span class='ejl'>restaurante</span><p>“POV: llega una mesa de 12 sin reservar un sábado a las 9.”</p></div><div class='ej oscuro'><span class='ejl'>marca personal</span><p>“POV: tu tía te pregunta a qué te dedicas y le dices "creo contenido".”</p></div><div class='ej oscuro'><span class='ejl'>servicio</span><p>“POV: el cliente te pide "algo sencillito" un viernes a las 6 pm.”</p></div></div>
+  <div class='duo'>
+    <div class='mini oscuro'><h4>cómo se ve en pantalla</h4><p>Actúa la escena o grábala real. El texto "POV:" arriba hace todo el trabajo; casi no hace falta voz.</p></div>
+    <div class='mini oscuro cuid'><h4>cuidado</h4><p>Entre más concreta la escena (hora, lugar, frase), más gente se ve reflejada.</p></div>
+  </div>
+  <div class='pie oscuro'><span>the formulab</span><span>10 hooks que sí funcionan</span><span>10</span></div>
+</section>
+<section class='pg claro hookpg'>
+  <div class='hk-top'><div class='pill lima'>HOOK N.º 08</div><span class='hk-num'>08</span></div>
+  <h1 class='h-hook'>la pregunta que duele</h1>
+  <div class='mano' style='color:#EF18D6;font-size:60px;margin:2px 0 18px'>la pregunta que ya se hicieron</div>
+  <div class='formula'><span class='fl'>la fórmula</span>¿por qué tu <span class='hueco'>cosa</span> no <span class='hueco'>resultado que esperan</span>?</div>
+  <p class='porque claro'><b>Por qué funciona.</b> Una pregunta pide respuesta: el cerebro no la deja ir. Si toca un problema que la persona ya tiene, sentirá que el video habla de ella.</p>
+  <div class='ejs'><div class='ej claro'><span class='ejl'>restaurante</span><p>“¿Por qué tu restaurante tiene buenas reseñas y sigue vacío entre semana?”</p></div><div class='ej claro'><span class='ejl'>marca personal</span><p>“¿Por qué tus reels tienen vistas pero nadie te escribe?”</p></div><div class='ej claro'><span class='ejl'>servicio</span><p>“¿Por qué te piden cotización y luego te dejan en visto?”</p></div></div>
+  <div class='duo'>
+    <div class='mini claro'><h4>cómo se ve en pantalla</h4><p>Pregunta escrita completa arriba desde el primer cuadro. Tú, pensativa, antes de responder.</p></div>
+    <div class='mini claro cuid'><h4>cuidado</h4><p>Responde rápido: la pregunta engancha, la respuesta es lo que hace que te guarden.</p></div>
+  </div>
+  <div class='pie claro'><span>the formulab</span><span>10 hooks que sí funcionan</span><span>11</span></div>
+</section>
+<section class='pg oscuro hookpg'>
+  <div class='hk-top'><div class='pill lima'>HOOK N.º 09</div><span class='hk-num'>09</span></div>
+  <h1 class='h-hook'>el dato concreto</h1>
+  <div class='mano' style='color:#EF18D6;font-size:60px;margin:2px 0 18px'>números, horas, lugares</div>
+  <div class='formula'><span class='fl'>la fórmula</span><span class='hueco'>número exacto</span> + <span class='hueco'>algo que no se ve</span>: <span class='hueco'>lo que pasa</span></div>
+  <p class='porque oscuro'><b>Por qué funciona.</b> Lo específico es creíble y fácil de imaginar. "Mucho tiempo" no se ve; "12 horas" sí. Entre más concreto el número o el detalle, más se antoja quedarse.</p>
+  <div class='ejs'><div class='ej oscuro'><span class='ejl'>restaurante</span><p>“Esta salsa lleva 12 horas y 9 chiles distintos.”</p></div><div class='ej oscuro'><span class='ejl'>marca personal</span><p>“Grabé 30 reels en un día con el celular. Esto aprendí.”</p></div><div class='ej oscuro'><span class='ejl'>servicio</span><p>“1 llamada de 15 minutos nos ahorra 3 semanas de cambios.”</p></div></div>
+  <div class='duo'>
+    <div class='mini oscuro'><h4>cómo se ve en pantalla</h4><p>El número gigante en pantalla mientras lo dices. Muestra la prueba (el reloj, la olla, el calendario).</p></div>
+    <div class='mini oscuro cuid'><h4>cuidado</h4><p>Usa números reales de tu negocio. Inventar uno es la forma más rápida de perder confianza.</p></div>
+  </div>
+  <div class='pie oscuro'><span>the formulab</span><span>10 hooks que sí funcionan</span><span>12</span></div>
+</section>
+<section class='pg claro hookpg'>
+  <div class='hk-top'><div class='pill lima'>HOOK N.º 10</div><span class='hk-num'>10</span></div>
+  <h1 class='h-hook'>en medio de la historia</h1>
+  <div class='mano' style='color:#EF18D6;font-size:60px;margin:2px 0 18px'>empieza cuando ya pasó algo</div>
+  <div class='formula'><span class='fl'>la fórmula</span><span class='hueco'>momento de tensión</span>. <span class='hueco'>contexto en una frase</span>.</div>
+  <p class='porque claro'><b>Por qué funciona.</b> Saltarte la introducción y empezar en el conflicto hace que quien ve necesite saber cómo llegaste ahí. Es la forma más natural de abrir un ciclo sin decir "quédate hasta el final".</p>
+  <div class='ejs'><div class='ej claro'><span class='ejl'>restaurante</span><p>“Casi cerramos en marzo. Esto fue lo que cambiamos.”</p></div><div class='ej claro'><span class='ejl'>marca personal</span><p>“Renuncié a mi trabajo con un mes de ahorros. Te cuento cómo me fue.”</p></div><div class='ej claro'><span class='ejl'>servicio</span><p>“El cliente canceló el evento un día antes. Y aun así fue nuestro mejor mes.”</p></div></div>
+  <div class='duo'>
+    <div class='mini claro'><h4>cómo se ve en pantalla</h4><p>Empieza con la frase más fuerte, sin "hola" ni presentación. Voz con emoción real.</p></div>
+    <div class='mini claro cuid'><h4>cuidado</h4><p>La historia tiene que llegar a algo útil: una lección, un cambio, un resultado.</p></div>
+  </div>
+  <div class='pie claro'><span>the formulab</span><span>10 hooks que sí funcionan</span><span>13</span></div>
+</section>
+<section class='pg claro'>
+  <div class='pill lima'>¿CUÁL USO?</div>
+  <h2>el hook depende de <span class='mano' style='color:#EF18D6'>lo que quieres lograr</span></h2>
+  <table class='mes elegir'>
+    <tr><th>si quieres…</th><th>usa</th></tr>
+    <tr><td>que te encuentre gente nueva</td><td>04 el llamado · 07 el POV · 06 la opinión impopular</td></tr>
+    <tr><td>que vean el video completo</td><td>03 la lista con remate · 10 en medio de la historia · 02 lo que nadie dice</td></tr>
+    <tr><td>que lo manden a alguien</td><td>07 el POV · 05 resultado primero · 01 el error</td></tr>
+    <tr><td>que te escriban o te compren</td><td>08 la pregunta que duele · 04 el llamado · 09 el dato concreto</td></tr>
+    <tr><td>que confíen en ti</td><td>09 el dato concreto · 05 resultado primero · 10 en medio de la historia</td></tr>
+  </table>
+  <div class='tips2'>
+    <div><h3>combínalos</h3><p>Los mejores hooks mezclan dos: "Si tienes un restaurante (04), deja de subir tu menú (01)".</p></div>
+    <div><h3>prueba y compara</h3><p>Graba la misma idea con dos hooks distintos y publícalos con semanas de diferencia. Mira cuál retuvo más en tus estadísticas.</p></div>
+  </div>
+  <div class='pie claro'><span>the formulab</span><span>10 hooks que sí funcionan</span><span>14</span></div>
+</section>
+<section class='pg oscuro'>
+  <div class='pill lima'>CHECKLIST DEL HOOK</div>
+  <h2 class='blanco'>antes de publicar, <span class='mano' style='color:#EF18D6'>pásalo por aquí</span></h2>
+  <div class='check grande'><ul><li><span class='box'></span>Se entiende en 2 segundos y sin sonido.</li><li><span class='box'></span>La toma más fuerte va en el segundo 0.</li><li><span class='box'></span>El texto está arriba desde el primer cuadro.</li><li><span class='box'></span>Tu primera frase ya es el hook (sin "hola").</li><li><span class='box'></span>Dice a quién le habla o qué va a ganar.</li><li><span class='box'></span>Tiene algo concreto: número, lugar, hora, nombre.</li><li><span class='box'></span>El video cumple lo que el hook promete.</li><li><span class='box'></span>Cabe en una línea de texto de 6 a 10 palabras.</li></ul></div>
+  <div class='card-osc' style='margin-top:24px'>
+    <h3>los 4 hooks que ya no funcionan</h3>
+    <ul class='tachas'>
+      <li><b>"Hola, ¿cómo están?"</b> Se pierden los 2 segundos más valiosos.</li>
+      <li><b>"En este video te voy a enseñar…"</b> Anuncia en vez de enganchar.</li>
+      <li><b>El logo animado al inicio.</b> Nadie se queda a ver una marca que no conoce.</li>
+      <li><b>Clickbait que no cumples.</b> Te ven una vez y nunca más.</li>
+    </ul>
+  </div>
+  <div class='pie oscuro'><span>the formulab</span><span>10 hooks que sí funcionan</span><span>15</span></div>
+</section>
+<section class='pg claro'>
+  <div class='pill magenta'>BONUS</div>
+  <h2>20 hooks más <span class='mano' style='color:#EF18D6'>para copiar y pegar</span></h2>
+  <ul class='bonus'><li><span class='in'>01</span>Nadie habla de esto, pero…</li><li><span class='in'>02</span>Esto es lo que haría si empezara de cero.</li><li><span class='in'>03</span>Si solo puedes hacer una cosa esta semana, que sea esta.</li><li><span class='in'>04</span>El error que me costó <span class='hueco'>X</span> clientes.</li><li><span class='in'>05</span>Esto parece obvio, hasta que lo ves.</li><li><span class='in'>06</span><span class='hueco'>Número</span> segundos para entender <span class='hueco'>tema</span>.</li><li><span class='in'>07</span>No compres <span class='hueco'>X</span> sin ver esto.</li><li><span class='in'>08</span>Te lo explico como si fuera tu primer día.</li><li><span class='in'>09</span>Lo hice mal <span class='hueco'>número</span> años. Así lo hago ahora.</li><li><span class='in'>10</span>El antes y después que nadie esperaba.</li><li><span class='in'>11</span>Esto no lo vas a encontrar en ningún curso.</li><li><span class='in'>12</span>Pregunta que más nos hacen: <span class='hueco'>pregunta</span>.</li><li><span class='in'>13</span>Tu cliente piensa esto, pero no te lo dice.</li><li><span class='in'>14</span>Lo que pasa detrás de <span class='hueco'>tu producto</span>.</li><li><span class='in'>15</span>Así se ve un día real en <span class='hueco'>tu negocio</span>.</li><li><span class='in'>16</span>Guárdalo para cuando <span class='hueco'>situación</span>.</li><li><span class='in'>17</span>Mándaselo a tu amiga que <span class='hueco'>situación</span>.</li><li><span class='in'>18</span>Probé <span class='hueco'>X</span> durante <span class='hueco'>tiempo</span>. Esto pasó.</li><li><span class='in'>19</span>La razón por la que <span class='hueco'>resultado</span> no es la que crees.</li><li><span class='in'>20</span>Si te identificas con esto, no estás solo.</li></ul>
+  <div class='pie claro'><span>the formulab</span><span>10 hooks que sí funcionan</span><span>16</span></div>
+</section>
+<section class='pg oscuro'>
+  <div class='pill lima'>DE DÓNDE SALE ESTO</div>
+  <h2 class='blanco'>fuentes y <span class='mano' style='color:#EF18D6'>cómo usamos esta guía</span></h2>
+  <div class='card-osc'>
+    <ul class='puntos'>
+      <li><b>Señales de Reels:</b> Adam Mosseri (Instagram), serie de videos de enero de 2025, reportada por Social Media Today: tiempo de visualización, likes por alcance y envíos por alcance.</li>
+      <li><b>Brecha de curiosidad:</b> la teoría de la "brecha de información" de George Loewenstein (1994), que describe la curiosidad como el impulso de cerrar un hueco entre lo que sabemos y lo que queremos saber.</li>
+      <li><b>Las fórmulas y ejemplos:</b> salen de lo que probamos en the formulab con contenido orgánico grabado con celular.</li>
+    </ul>
+  </div>
+  <p class='lead claro-txt' style='margin-top:26px'>No hay un hook mágico que funcione siempre. Úsalos como punto de partida, mide qué retiene a tu audiencia y quédate con lo que funcione para tu negocio.</p>
+  <div class='pie oscuro'><span>the formulab</span><span>10 hooks que sí funcionan</span><span>17</span></div>
+</section>
+<section class='pg magenta-bg cierre'>
+  <div class='pill oscuro-pill'>¿LO HACEMOS CONTIGO?</div>
+  <h1 class='h-cierre'>el hook es<br>el principio</h1>
+  <div class='mano' style='color:#19191E;font-size:56px;margin:8px 0 26px;max-width:820px;line-height:1.05'>lo que sigue es que tu contenido<br>se antoje de principio a fin</div>
+  <div class='pasos-cierre'>
+    <div><span class='fn'>01</span><b>diagnóstico</b><p>Revisamos tu cuenta y lo que hace único a tu negocio.</p></div>
+    <div><span class='fn'>02</span><b>tu fórmula</b><p>Tus series de contenido con hooks y un calendario a tu medida.</p></div>
+    <div><span class='fn'>03</span><b>producción</b><p>Grabamos y editamos contigo, o le enseñamos a tu equipo.</p></div>
+  </div>
+  <div class='cta'>escríbenos por mensaje directo</div>
+  <div class='logo-card'><img src='img/logo.png'><span>contenido orgánico que no se siente planeado.</span></div>
+  <div class='cierre-tubo'><svg class='tubo' width='100' height='300' viewBox='0 0 100 300' style='transform:rotate(14deg)'><defs><clipPath id='c100140.6'><path d='M20.0 34 L20.0 250 Q20.0 292 50.0 292 Q80.0 292 80.0 250 L80.0 34 Z'/></clipPath></defs><g clip-path='url(#c100140.6)'><path d='M0 132.0 Q25.0 122.0 50.0 132.0 T100 132.0 L100 300 L0 300 Z' fill='#C8F026'/><circle cx='42.0' cy='240' r='6.0' fill='#19191E'/><circle cx='60.0' cy='190' r='4.5' fill='#19191E'/></g><path d='M20.0 34 L20.0 250 Q20.0 292 50.0 292 Q80.0 292 80.0 250 L80.0 34' stroke='#19191E' stroke-width='9.0' fill='none' stroke-linejoin='round'/><rect x='8.0' y='14' width='84.0' height='20.0' rx='10.0' stroke='#19191E' stroke-width='9.0' fill='none'/></svg></div>
+</section></body></html>
