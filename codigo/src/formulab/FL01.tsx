@@ -155,8 +155,12 @@ const Subtitulo: React.FC = () => {
   );
 };
 
+// En la portada no va el cursor ni el subtítulo
+const Portada = React.createContext(false);
+
 const Cursor: React.FC<{visible: boolean}> = ({visible}) => {
   const frame = useCurrentFrame();
+  if (React.useContext(Portada)) return null;
   return <span style={{opacity: visible && Math.floor(frame / 8) % 2 === 0 ? 1 : 0, fontWeight: 300, marginLeft: 4}}>|</span>;
 };
 
@@ -468,14 +472,15 @@ const Sonidos: React.FC = () => (
 );
 
 // ------------------------------------------------------------- montaje ----
-export const FL01: React.FC = () => {
+export const FL01: React.FC<{portada?: boolean}> = ({portada = false}) => {
   const frame = useCurrentFrame();
   const vis = (t: number, hasta: number) => frame >= f(t) && frame <= f(hasta);
   return (
+    <Portada.Provider value={portada}>
     <AbsoluteFill style={{background: FL.charcoal}}>
       <Sequence durationInFrames={f(FL01_VIDEO)}>
         <Video />
-        <Subtitulo />
+        {!portada && <Subtitulo />}
         {/* gancho */}
         {vis(0, 4.58) && <Etiqueta text="PARA RESTAURANTES" y={160} t={0.05} hasta={4.58} />}
         {ESCRITOS.map((e, i) => vis(e.t - 0.1, e.hasta) && <EscritoUI key={i} e={e} />)}
@@ -501,5 +506,6 @@ export const FL01: React.FC = () => {
       </Sequence>
       <Sonidos />
     </AbsoluteFill>
+    </Portada.Provider>
   );
 };

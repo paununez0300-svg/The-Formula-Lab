@@ -103,6 +103,11 @@ En `sonidos/sfx-ref/`, separados de la voz con Demucs (`htdemucs`) y recortados 
 
 Acercamientos por frase (jump cuts) alternando 1.0 / 1.12–1.14, con empujoncito de 4 cuadros; 1.28 con flash en el close-up.
 
+## Portada y entrega
+
+- Portada: cuadro del gancho con la tarjeta completa y la nota en Caveat, **sin subtítulo ni cursor**: `npx remotion still src/index.ts FL01 out/portada.png --frame=129 --props='{"portada":true}'`.
+- Final a `pendientes/` (git lo ignora) + caption en la voz de la marca: cercano, de tú, sin prometer métricas ni sonar a agencia, cerrando con el CTA del video.
+
 ## Lo que Pau rechazó (no lo repitas)
 
 - Color cálido / amarillento.
