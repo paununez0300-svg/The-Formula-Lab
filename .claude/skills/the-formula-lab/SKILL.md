@@ -115,7 +115,7 @@ Acercamientos por frase (jump cuts) alternando 1.0 / 1.12–1.14, con empujoncit
 
 ## Subtítulos sencillos y stickers detrás de Pau (reel 02)
 
-- **Subtítulo**: frases de 2–3 palabras en blanco, Inter Tight 800 ~74 px, sombra firme en 3 capas, **sin cajas de color, sin rebotes y sin color en las palabras** (Pau: "no se leen, los efectos los saturan"; el magenta se pierde sobre la playera de rayas).
+- **Subtítulo (reel 03, vigente)**: **palabra por palabra, una sola palabra a la vez** (Pau: las frases de 2–3 palabras se veían raras), blanca, Inter Tight 800 ~84 px (relleno ≤3 letras en 700 ~70 px), sombra firme, sin cajas ni rebotes. Antes (reel 02): frases de 2–3 palabras en blanco, Inter Tight 800 ~74 px, sombra firme en 3 capas, **sin cajas de color, sin rebotes y sin color en las palabras** (Pau: "no se leen, los efectos los saturan"; el magenta se pierde sobre la playera de rayas).
 - **Stickers y gráficos van detrás de Pau**: `codigo/scripts/persona.py base.mp4 public/formulab/flXX-persona.webm` recorta su silueta (MediaPipe selfie_multiclass; modelo en `~/video-tools/modelos/selfie_multiclass.tflite`) y la exporta como WebM VP9 con alfa. En la composición: video → stickers/gráficos → `<OffthreadVideo transparent>` de la persona (con la misma transformación de zoom/swipe) → títulos, subtítulos y CTA al frente. Prueba primero con `--prueba 3,12,22` (recorte sobre magenta).
 
 ## Lo que Pau rechazó (no lo repitas)
