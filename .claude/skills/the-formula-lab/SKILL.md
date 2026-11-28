@@ -108,6 +108,16 @@ Acercamientos por frase (jump cuts) alternando 1.0 / 1.12–1.14, con empujoncit
 - Portada: cuadro del gancho con la tarjeta completa y la nota en Caveat, **sin subtítulo ni cursor**: `npx remotion still src/index.ts FL01 out/portada.png --frame=129 --props='{"portada":true}'`.
 - Final a `pendientes/` (git lo ignora) + caption en la voz de la marca: cercano, de tú, sin prometer métricas ni sonar a agencia, cerrando con el CTA del video.
 
+## Cada reel se ve distinto (Pau, reel 02: "siento que es igual al video anterior")
+
+- La marca se queda (colores, Inter Tight + Caveat, teclas y clics de la referencia, limpieza, cierre con logo), pero **los elementos y animaciones se diseñan de nuevo para cada guion**. No copies tarjetas, tubo grande ni chips del reel anterior.
+- Reel 02 (`FL02.tsx`, "tu contenido se siente anuncio"): gancho disfrazado de anuncio (barra "Patrocinado" + botón "Comprar ahora") y sello ANUNCIO que cae; títulos sobre franja de marcatexto lima que crece con las letras + número gigante en contorno; promos que caen y se desploman con gravedad; globo que se desinfla; switch "yo → tu cliente"; tarjetas "le duele → lo resuelves"; barra de reproductor con volumen a cero; swipe de todo el video en "se van"; teclas de teclado que caen en el CTA; gradilla de 3 tubitos.
+
+## Subtítulos sencillos y stickers detrás de Pau (reel 02)
+
+- **Subtítulo**: frases de 2–3 palabras en blanco, Inter Tight 800 ~74 px, sombra firme en 3 capas, **sin cajas de color, sin rebotes y sin color en las palabras** (Pau: "no se leen, los efectos los saturan"; el magenta se pierde sobre la playera de rayas).
+- **Stickers y gráficos van detrás de Pau**: `codigo/scripts/persona.py base.mp4 public/formulab/flXX-persona.webm` recorta su silueta (MediaPipe selfie_multiclass; modelo en `~/video-tools/modelos/selfie_multiclass.tflite`) y la exporta como WebM VP9 con alfa. En la composición: video → stickers/gráficos → `<OffthreadVideo transparent>` de la persona (con la misma transformación de zoom/swipe) → títulos, subtítulos y CTA al frente. Prueba primero con `--prueba 3,12,22` (recorte sobre magenta).
+
 ## Lo que Pau rechazó (no lo repitas)
 
 - Color cálido / amarillento.
@@ -117,3 +127,6 @@ Acercamientos por frase (jump cuts) alternando 1.0 / 1.12–1.14, con empujoncit
 - Tachones que no cruzan la palabra completa.
 - Que se vea el inicio/fin de cada grabación o que se corten palabras.
 - Dientes amarillos.
+- Que un reel nuevo se vea igual al anterior.
+- Subtítulos con cajas de color o efectos que compiten con los gráficos.
+- Stickers encima de ella (siempre detrás de su silueta).
