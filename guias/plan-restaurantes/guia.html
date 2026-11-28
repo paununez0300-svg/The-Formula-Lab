@@ -1,0 +1,271 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><title>La fórmula de contenido para restaurantes · the formulab</title><style>
+@font-face {font-family:'IT';font-weight:300;src:url(fonts/inter-tight-latin-300-normal.woff2)}
+@font-face {font-family:'IT';font-weight:400;src:url(fonts/inter-tight-latin-400-normal.woff2)}
+@font-face {font-family:'IT';font-weight:700;src:url(fonts/inter-tight-latin-700-normal.woff2)}
+@font-face {font-family:'IT';font-weight:800;src:url(fonts/inter-tight-latin-800-normal.woff2)}
+@font-face {font-family:'IT';font-weight:400;src:url(fonts/inter-tight-latin-ext-400-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF}
+@font-face {font-family:'CV';font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2)}
+@page {size:1080px 1350px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IT',Helvetica,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:1080px;height:1350px;position:relative;overflow:hidden;padding:84px 84px 120px;page-break-after:always;break-after:page}
+.claro{background:#FAF7F9;color:#19191E} .oscuro{background:#19191E;color:#fff} .magenta-bg{background:#EF18D6;color:#19191E}
+.pill{display:inline-block;font-weight:700;font-size:21px;letter-spacing:4px;padding:11px 24px;border-radius:40px;text-transform:uppercase}
+.pill.lima{background:#C8F026;color:#19191E} .pill.magenta{background:#EF18D6;color:#19191E} .oscuro-pill{background:#19191E;color:#C8F026}
+h1,h2{font-weight:800;letter-spacing:-.045em;line-height:.95}
+h2{font-size:76px;margin:30px 0 22px} h2.h-sm{font-size:60px} .blanco{color:#fff}
+h3{font-weight:800;font-size:30px;letter-spacing:-.02em;margin-bottom:14px}
+.mano{font-family:'CV',cursive;font-weight:700;letter-spacing:0;display:inline-block;transform:rotate(-3deg)}
+.mano.grande{font-size:68px;margin:6px 0 18px} .mano.enorme{font-size:96px;margin:4px 0 26px}
+.lead{font-size:29px;line-height:1.38;max-width:860px;margin-bottom:28px} .claro-txt{color:#e9e6ea}
+.pie{position:absolute;left:84px;right:84px;bottom:46px;display:flex;justify-content:space-between;font-size:19px;letter-spacing:1px;font-weight:700}
+.pie.claro{color:#5E5E68} .pie.oscuro{color:#8b8b96} .pie span:last-child{color:#EF18D6}
+.tubo{display:block}
+.burb{border-radius:50%}
+/* portada */
+.portada{padding-top:72px} .portada .logo{width:330px;display:block;margin-bottom:120px}
+.h-portada{font-size:150px;margin-top:30px;letter-spacing:-.055em}
+.sub{font-size:32px;line-height:1.35;max-width:540px;color:#3a3a42}
+.portada-tubos{position:absolute;right:60px;bottom:90px;display:flex;gap:10px;align-items:flex-end}
+.portada-burbujas{position:absolute;right:120px;bottom:520px}
+.sello-mini{position:absolute;left:84px;bottom:90px;font-family:'CV';font-weight:700;font-size:44px;color:#EF18D6;transform:rotate(-3deg);line-height:1}
+/* flujo */
+.flujo{display:flex;align-items:center;gap:14px;margin:34px 0 22px}
+.fbox{flex:1;border:2.5px solid #3a3a44;border-radius:26px;padding:26px 24px;display:flex;flex-direction:column;gap:6px}
+.fbox .fn,.pasos-cierre .fn{font-weight:800;color:#C8F026;font-size:24px;letter-spacing:2px} .fbox b{font-size:40px;letter-spacing:-.03em} .fbox span:last-child{font-size:23px;color:#bdbac0}
+.flecha{font-size:40px;color:#EF18D6;font-weight:800}
+.resultado{background:#C8F026;color:#19191E;border-radius:26px;padding:22px 30px;font-size:40px;font-weight:800;letter-spacing:-.03em;margin-bottom:40px}
+.resultado .mano{font-size:48px;margin-right:10px}
+.como-leer{background:#24242b;border-radius:26px;padding:30px 34px}
+/* listas */
+ul.puntos{list-style:none} ul.puntos li{font-size:24px;line-height:1.35;padding-left:30px;position:relative;margin-bottom:12px}
+ul.puntos li:before{content:'';position:absolute;left:0;top:11px;width:13px;height:13px;border-radius:50%;background:#EF18D6}
+ol.pasos{list-style:none} ol.pasos li{display:flex;gap:14px;font-size:24px;line-height:1.32;margin-bottom:11px}
+ol.pasos .n{flex:none;width:36px;height:36px;border-radius:50%;background:#C8F026;color:#19191E;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;margin-top:-2px}
+/* fórmula A */
+.h-formula{font-size:150px;margin-top:34px;letter-spacing:-.055em}
+.deco-tubo{position:absolute;right:96px;top:120px}
+.cols{display:grid;grid-template-columns:1fr 1.15fr;gap:22px}
+.card-osc{background:#24242b;border-radius:26px;padding:30px 28px} .card-osc h3{color:#C8F026}
+/* fórmula B */
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.idea{background:#fff;border:2px solid #ece6ec;border-radius:20px;padding:16px 20px;display:flex;gap:14px;align-items:flex-start;font-size:23px;line-height:1.28;min-height:92px}
+.idea .in{font-weight:800;color:#EF18D6;font-size:22px;flex:none;margin-top:1px}
+.errores{background:#19191E;color:#fff;border-radius:26px;padding:28px 32px} .errores h3{color:#C8F026}
+ul.tachas{list-style:none} ul.tachas li{font-size:23px;line-height:1.32;padding-left:40px;position:relative;margin-bottom:10px}
+ul.tachas li:before{content:'×';position:absolute;left:0;top:-6px;font-weight:800;font-size:34px;color:#EF18D6}
+.dm{position:absolute;right:84px;top:92px;transform:rotate(3deg)} .dm span{display:block;background:#fff;border-radius:34px 34px 34px 8px;padding:16px 26px;font-weight:700;font-size:26px;box-shadow:0 10px 30px rgba(25,25,30,.15)}
+/* error */
+.chips-error{display:flex;flex-wrap:wrap;gap:18px 20px;margin:14px 0 36px}
+.chip{background:#19191E;color:#fff;font-weight:700;font-size:34px;letter-spacing:-.02em;padding:14px 30px 18px;border-radius:22px;position:relative}
+.chip.tachado{color:#a9a7ad} .chip.tachado:after{content:'';position:absolute;left:18px;right:18px;top:50%;height:7px;margin-top:-2px;border-radius:7px;background:#EF18D6;transform:rotate(-2deg)}
+.cita{font-size:42px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:8px 0 38px} .cita .mano{font-size:52px}
+.dejar{background:#fff;border:2px solid #ece6ec;border-radius:26px;padding:28px 32px}
+/* calendario */
+.semana{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:12px}
+.dia{border-radius:24px;background:#fff;border:2px solid #ece6ec;padding:22px 22px;display:flex;flex-direction:column;gap:4px}
+.dia.acento{background:#EF18D6;border-color:#EF18D6} .dn{font-family:'CV';font-weight:700;font-size:40px;color:#EF18D6} .dia.acento .dn{color:#19191E}
+.df{font-weight:800;font-size:28px;letter-spacing:-.02em} .dp{font-size:20px;color:#5E5E68;line-height:1.25} .dia.acento .dp{color:#19191E}
+.mt{margin-top:26px}
+table.mes{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:21px}
+table.mes th{text-align:left;font-size:18px;letter-spacing:1.5px;text-transform:uppercase;color:#5E5E68;padding:0 12px}
+table.mes td{background:#fff;padding:14px 12px;line-height:1.25} table.mes td:first-child{background:#C8F026;font-weight:800;border-radius:14px 0 0 14px;white-space:nowrap} table.mes td:last-child{border-radius:0 14px 14px 0}
+.tips2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px} .tips2>div{background:#19191E;color:#fff;border-radius:24px;padding:24px 26px} .tips2 h3{color:#C8F026;font-size:26px} .tips2 p{font-size:21px;line-height:1.35}
+/* grabar */
+.grid6{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gcard{background:#24242b;border-radius:24px;padding:24px 24px 14px} .gcard h3{color:#C8F026;font-size:27px} .gcard ul.puntos li{font-size:21.5px;margin-bottom:9px}
+.st-mano{position:absolute;right:40px;top:40px;width:200px;transform:rotate(8deg)}
+/* hooks */
+.hooks{display:grid;grid-template-columns:1fr;gap:16px}
+.hook{background:#fff;border:2px solid #ece6ec;border-radius:24px;padding:22px 28px} .hook .pill{font-size:18px;padding:8px 18px;margin-bottom:10px}
+.hook p{font-size:24px;line-height:1.3;font-weight:700;letter-spacing:-.01em;margin:6px 0}
+/* captions */
+.captions{display:grid;gap:12px;margin-bottom:22px} .cap{background:#fff;border:2px solid #ece6ec;border-radius:22px;padding:18px 24px;font-size:22px;line-height:1.33}
+.cap b{display:block;font-family:'CV';font-size:36px;color:#EF18D6;margin-bottom:2px}
+.check{background:#19191E;color:#fff;border-radius:26px;padding:26px 30px} .check h3{color:#C8F026}
+.check ul{list-style:none;columns:2;column-gap:28px} .check li{font-size:20px;line-height:1.3;display:flex;gap:12px;margin-bottom:12px;break-inside:avoid}
+.check .box{flex:none;width:24px;height:24px;border:3px solid #C8F026;border-radius:6px;margin-top:1px}
+/* cierre */
+.h-cierre{font-size:122px;margin-top:34px;letter-spacing:-.055em}
+.pasos-cierre{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:10px 0 28px}
+.pasos-cierre>div{background:#19191E;color:#fff;border-radius:24px;padding:24px 22px} .pasos-cierre b{display:block;font-size:32px;letter-spacing:-.03em;margin:6px 0 8px} .pasos-cierre p{font-size:21px;line-height:1.3;color:#dcd9de}
+.cta{display:inline-block;background:#C8F026;color:#19191E;font-weight:800;font-size:40px;letter-spacing:-.03em;padding:20px 36px;border-radius:50px}
+.logo-card{position:absolute;left:84px;right:84px;bottom:70px;background:#FAF7F9;border-radius:28px;padding:30px 36px;display:flex;align-items:center;gap:30px}
+.logo-card img{width:300px} .logo-card span{font-family:'CV';font-weight:700;font-size:40px;color:#EF18D6;line-height:1.05;transform:rotate(-2deg)}
+.cierre-tubo{position:absolute;right:110px;top:800px}
+</style></head><body>
+<section class='pg claro portada'>
+  <img class='logo' src='img/logo.png'>
+  <div class='pill lima'>GUÍA GRATIS · PARA RESTAURANTES</div>
+  <h1 class='h-portada'>la fórmula<br>de contenido</h1>
+  <div class='mano enorme' style='color:#EF18D6'>para llenar tus mesas</div>
+  <p class='sub'>Las 3 series que hacen que la gente te escriba para reservar, sin depender de promociones.</p>
+  <div class='portada-tubos'><svg class='tubo' width='130' height='390' viewBox='0 0 130 390' style='transform:rotate(-10deg)'><defs><clipPath id='c130-100.55'><path d='M26.0 34 L26.0 340 Q26.0 382 65.0 382 Q104.0 382 104.0 340 L104.0 34 Z'/></clipPath></defs><g clip-path='url(#c130-100.55)'><path d='M0 184.0 Q32.5 174.0 65.0 184.0 T130 184.0 L130 390 L0 390 Z' fill='#EF18D6'/><circle cx='54.6' cy='330' r='7.8' fill='#19191E'/><circle cx='78.0' cy='280' r='5.85' fill='#19191E'/></g><path d='M26.0 34 L26.0 340 Q26.0 382 65.0 382 Q104.0 382 104.0 340 L104.0 34' stroke='#19191E' stroke-width='11.7' fill='none' stroke-linejoin='round'/><rect x='10.4' y='14' width='109.2' height='26.0' rx='13.0' stroke='#19191E' stroke-width='11.7' fill='none'/></svg><svg class='tubo' width='130' height='390' viewBox='0 0 130 390' style='transform:rotate(0deg)'><defs><clipPath id='c13000.75'><path d='M26.0 34 L26.0 340 Q26.0 382 65.0 382 Q104.0 382 104.0 340 L104.0 34 Z'/></clipPath></defs><g clip-path='url(#c13000.75)'><path d='M0 120.0 Q32.5 110.0 65.0 120.0 T130 120.0 L130 390 L0 390 Z' fill='#C8F026'/><circle cx='54.6' cy='330' r='7.8' fill='#19191E'/><circle cx='78.0' cy='280' r='5.85' fill='#19191E'/></g><path d='M26.0 34 L26.0 340 Q26.0 382 65.0 382 Q104.0 382 104.0 340 L104.0 34' stroke='#19191E' stroke-width='11.7' fill='none' stroke-linejoin='round'/><rect x='10.4' y='14' width='109.2' height='26.0' rx='13.0' stroke='#19191E' stroke-width='11.7' fill='none'/></svg><svg class='tubo' width='130' height='390' viewBox='0 0 130 390' style='transform:rotate(12deg)'><defs><clipPath id='c130120.35'><path d='M26.0 34 L26.0 340 Q26.0 382 65.0 382 Q104.0 382 104.0 340 L104.0 34 Z'/></clipPath></defs><g clip-path='url(#c130120.35)'><path d='M0 248.0 Q32.5 238.0 65.0 248.0 T130 248.0 L130 390 L0 390 Z' fill='#EF18D6'/><circle cx='54.6' cy='330' r='7.8' fill='#19191E'/><circle cx='78.0' cy='280' r='5.85' fill='#19191E'/></g><path d='M26.0 34 L26.0 340 Q26.0 382 65.0 382 Q104.0 382 104.0 340 L104.0 34' stroke='#19191E' stroke-width='11.7' fill='none' stroke-linejoin='round'/><rect x='10.4' y='14' width='109.2' height='26.0' rx='13.0' stroke='#19191E' stroke-width='11.7' fill='none'/></svg></div>
+  <div class='portada-burbujas'><div class='burb' style='width:46px;height:46px;border:7px solid #EF18D6'></div><div class='burb' style='width:26px;height:26px;background:#C8F026;margin-left:60px;margin-top:-10px'></div><div class='burb' style='width:16px;height:16px;border:4px solid #19191E;margin-left:20px;margin-top:6px'></div></div>
+  <div class='sello-mini'>grabado con celular,<br>sin superproducción</div>
+</section>
+<section class='pg oscuro'>
+  <div class='pill lima'>LA FÓRMULA EN UNA FRASE</div>
+  <h2 class='blanco'>sube 3 tipos de contenido, en rotación, cada semana: <span class='mano' style='color:#EF18D6'>el antojo, el proceso y la gente.</span></h2>
+  <div class='flujo'>
+    <div class='fbox'><span class='fn'>01</span><b>el antojo</b><span>detiene el scroll</span></div>
+    <div class='flecha'>→</div>
+    <div class='fbox'><span class='fn'>02</span><b>el proceso</b><span>le da valor</span></div>
+    <div class='flecha'>→</div>
+    <div class='fbox'><span class='fn'>03</span><b>la gente</b><span>genera confianza</span></div>
+  </div>
+  <div class='resultado'><span class='mano' style='color:#19191E'>resultado:</span> te escriben para reservar</div>
+  <p class='lead claro-txt'>Nadie sigue a un restaurante para ver su menú. Lo sigue porque se le antoja lo que hace, porque le cae bien la gente que lo hace y porque confía en que va a comer rico.</p>
+  <div class='como-leer'>
+    <h3>cómo usar esta guía</h3>
+    <ol class='pasos'><li><span class='n'>1</span><span>Lee las tres fórmulas completas.</span></li><li><span class='n'>2</span><span>Arma tu primer mes con el calendario.</span></li><li><span class='n'>3</span><span>Antes de grabar, repasa cómo grabar con celular.</span></li><li><span class='n'>4</span><span>Antes de publicar, pasa cada video por el checklist.</span></li></ol>
+  </div>
+  <div class='pie oscuro'><span>the formulab</span><span>la fórmula de contenido para restaurantes</span><span>02</span></div>
+</section>
+<section class='pg claro'>
+  <div class='pill magenta'>EL ERROR</div>
+  <h2>la mayoría de las cuentas de restaurantes <span class='mano' style='color:#EF18D6'>se ven igual</span></h2>
+  <div class='chips-error'>
+    <span class='chip tachado' style='transform:rotate(-4deg)'>la foto del menú</span>
+    <span class='chip tachado' style='transform:rotate(3deg)'>la promo del martes</span>
+    <span class='chip tachado' style='transform:rotate(-2deg)'>el 2x1 del jueves</span>
+    <span class='chip tachado' style='transform:rotate(4deg)'>vender todo el día</span>
+  </div>
+  <p class='lead'>Es contenido que vende en cada post, y por eso la gente lo pasa de largo. Las promociones atraen a quien busca descuento; el contenido atrae a quien busca <b>tu comida</b>.</p>
+  <div class='cita'><span class='mano' style='color:#EF18D6'>la gente no te sigue para ver tu menú,</span><br>te sigue porque se le antoja lo que haces.</div>
+  <div class='dejar'>
+    <h3>lo que conviene dejar de hacer</h3>
+    <ul class='tachas'>
+      <li><b>Subir puras promos.</b> Una de vez en cuando está bien; una cuenta solo de promos se vuelve un volante.</li>
+      <li><b>Copiar a otro restaurante.</b> Tu cocina, tu equipo y tu historia son tu diferencia.</li>
+      <li><b>Esperar el video perfecto.</b> Grabado con celular y publicado gana a perfecto en borradores.</li>
+      <li><b>Desaparecer semanas.</b> La constancia pesa más que un video viral.</li>
+    </ul>
+  </div>
+  <div class='pie claro'><span>the formulab</span><span>la fórmula de contenido para restaurantes</span><span>03</span></div>
+</section>
+<section class='pg oscuro'>
+  <div class='pill lima'>FÓRMULA N.º 01</div>
+  <h1 class='h-formula'>el antojo</h1>
+  <div class='mano grande' style='color:#EF18D6'>el plato en close-up</div>
+  <p class='lead claro-txt' style='max-width:780px'>El close-up de tu platillo es lo que detiene el scroll: en un segundo la persona decide si se le antoja o sigue de largo. Es el contenido que más se guarda y se comparte, porque es el que hace decir <b>"vamos aquí"</b>.</p>
+  <div class='deco-tubo'><svg class='tubo' width='110' height='330' viewBox='0 0 110 330' style='transform:rotate(12deg)'><defs><clipPath id='c110120.33'><path d='M22.0 34 L22.0 280 Q22.0 322 55.0 322 Q88.0 322 88.0 280 L88.0 34 Z'/></clipPath></defs><g clip-path='url(#c110120.33)'><path d='M0 214.2 Q27.5 204.2 55.0 214.2 T110 214.2 L110 330 L0 330 Z' fill='#EF18D6'/><circle cx='46.199999999999996' cy='270' r='6.6' fill='#fff'/><circle cx='66.0' cy='220' r='4.95' fill='#fff'/></g><path d='M22.0 34 L22.0 280 Q22.0 322 55.0 322 Q88.0 322 88.0 280 L88.0 34' stroke='#fff' stroke-width='9.9' fill='none' stroke-linejoin='round'/><rect x='8.8' y='14' width='92.39999999999999' height='22.0' rx='11.0' stroke='#fff' stroke-width='9.9' fill='none'/></svg></div>
+  <div class='cols'>
+    <div class='card-osc'><h3>por qué funciona</h3><ul class='puntos'><li>El antojo es visual e inmediato: no hay que explicar nada.</li><li>Muestra la promesa de tu restaurante sin decir "ven".</li><li>Es fácil de repetir: tienes un menú entero para grabar.</li></ul></div>
+    <div class='card-osc'><h3>cómo grabarlo</h3><ol class='pasos'><li><span class="n">1</span><span>Un solo platillo por video.</span></li><li><span class="n">2</span><span>Llévalo a la luz natural: ventana o terraza, nunca flash.</span></li><li><span class="n">3</span><span>Limpia la lente y el borde del plato.</span></li><li><span class="n">4</span><span>Graba el momento que da hambre: el queso que se estira, la salsa que cae, el vapor.</span></li><li><span class="n">5</span><span>Acércate de verdad, a un palmo del plato.</span></li><li><span class="n">6</span><span>3 o 4 tomas de 3 a 5 segundos, desde ángulos distintos.</span></li><li><span class="n">7</span><span>Deja el sonido real: el chisporroteo, el crujido.</span></li></ol></div>
+  </div>
+  <div class='pie oscuro'><span>the formulab</span><span>la fórmula de contenido para restaurantes</span><span>04</span></div>
+</section>
+<section class='pg claro'>
+  <div class='pill lima'>FÓRMULA N.º 01 · EL ANTOJO</div>
+  <h2>10 ideas <span class='mano' style='color:#EF18D6'>listas para grabar</span></h2>
+  <div class='ideas'><div class='idea'><span class='in'>01</span><span>El platillo más pedido de la casa.</span></div><div class='idea'><span class='in'>02</span><span>El que nadie pide y debería.</span></div><div class='idea'><span class='in'>03</span><span>El primer bocado, en cámara lenta.</span></div><div class='idea'><span class='in'>04</span><span>El corte: pastel, hamburguesa, pan recién horneado.</span></div><div class='idea'><span class='in'>05</span><span>El queso que se estira o la salsa que cae.</span></div><div class='idea'><span class='in'>06</span><span>El postre que se termina en dos minutos.</span></div><div class='idea'><span class='in'>07</span><span>El platillo nuevo del mes, antes que nadie.</span></div><div class='idea'><span class='in'>08</span><span>El combo perfecto: platillo y bebida.</span></div><div class='idea'><span class='in'>09</span><span>Entero, partido y el último bocado.</span></div><div class='idea'><span class='in'>10</span><span>"Si solo pides una cosa aquí, que sea esta".</span></div></div>
+  <div class='errores'><h3>errores que conviene evitar</h3><ul class='tachas'><li>Grabar la mesa completa de lejos: no se antoja nada.</li><li>Luz amarilla o de noche sin luz suficiente.</li><li>Filtros que cambian el color de la comida.</li><li>Platos sucios o servilletas arrugadas en el cuadro.</li><li>Videos largos: con 7 a 12 segundos basta.</li></ul></div>
+  
+  <div class='pie claro'><span>the formulab</span><span>la fórmula de contenido para restaurantes</span><span>05</span></div>
+</section>
+<section class='pg oscuro'>
+  <div class='pill lima'>FÓRMULA N.º 02</div>
+  <h1 class='h-formula'>el proceso</h1>
+  <div class='mano grande' style='color:#EF18D6'>detrás de la cocina</div>
+  <p class='lead claro-txt' style='max-width:780px'>Cuando la gente ve todo el trabajo que hay detrás de un platillo, se le antoja todavía más y entiende por qué vale lo que cuesta. El proceso convierte un plato en <b>una historia</b>.</p>
+  <div class='deco-tubo'><svg class='tubo' width='110' height='330' viewBox='0 0 110 330' style='transform:rotate(12deg)'><defs><clipPath id='c110120.66'><path d='M22.0 34 L22.0 280 Q22.0 322 55.0 322 Q88.0 322 88.0 280 L88.0 34 Z'/></clipPath></defs><g clip-path='url(#c110120.66)'><path d='M0 128.39999999999998 Q27.5 118.39999999999998 55.0 128.39999999999998 T110 128.39999999999998 L110 330 L0 330 Z' fill='#C8F026'/><circle cx='46.199999999999996' cy='270' r='6.6' fill='#fff'/><circle cx='66.0' cy='220' r='4.95' fill='#fff'/></g><path d='M22.0 34 L22.0 280 Q22.0 322 55.0 322 Q88.0 322 88.0 280 L88.0 34' stroke='#fff' stroke-width='9.9' fill='none' stroke-linejoin='round'/><rect x='8.8' y='14' width='92.39999999999999' height='22.0' rx='11.0' stroke='#fff' stroke-width='9.9' fill='none'/></svg></div>
+  <div class='cols'>
+    <div class='card-osc'><h3>por qué funciona</h3><ul class='puntos'><li>Muestra lo que nadie ve: las horas, la técnica, el cuidado.</li><li>Le da valor a tu precio sin defenderlo.</li><li>Te diferencia: dos lugares sirven lo mismo, solo uno lo enseña.</li></ul></div>
+    <div class='card-osc'><h3>cómo grabarlo</h3><ol class='pasos'><li><span class="n">1</span><span>Un proceso con principio y final: de la masa al pan.</span></li><li><span class="n">2</span><span>Divídelo en 5 a 8 tomas cortas, de 2 a 3 segundos.</span></li><li><span class="n">3</span><span>Apoya el celular cuando las manos estén ocupadas.</span></li><li><span class="n">4</span><span>Graba de cerca las manos y los ingredientes.</span></li><li><span class="n">5</span><span>Deja el sonido de la cocina: sartén, cuchillo, molcajete.</span></li><li><span class="n">6</span><span>Cierra siempre con el platillo terminado.</span></li></ol></div>
+  </div>
+  <div class='pie oscuro'><span>the formulab</span><span>la fórmula de contenido para restaurantes</span><span>06</span></div>
+</section>
+<section class='pg claro'>
+  <div class='pill lima'>FÓRMULA N.º 02 · EL PROCESO</div>
+  <h2>10 ideas <span class='mano' style='color:#EF18D6'>listas para grabar</span></h2>
+  <div class='ideas'><div class='idea'><span class='in'>01</span><span>"Cómo hacemos nuestra salsa", de principio a fin.</span></div><div class='idea'><span class='in'>02</span><span>La masa o el pan desde temprano.</span></div><div class='idea'><span class='in'>03</span><span>La compra en el mercado y el ingrediente especial.</span></div><div class='idea'><span class='in'>04</span><span>El emplatado del platillo estrella.</span></div><div class='idea'><span class='in'>05</span><span>Lo que lleva horas: caldo, marinado, ahumado.</span></div><div class='idea'><span class='in'>06</span><span>Una técnica de la casa en 15 segundos.</span></div><div class='idea'><span class='in'>07</span><span>La cocina antes de abrir, mientras todos preparan.</span></div><div class='idea'><span class='in'>08</span><span>El primer pedido del día, del ticket a la mesa.</span></div><div class='idea'><span class='in'>09</span><span>Lo que no se ve: limpieza, orden, la prueba del chef.</span></div><div class='idea'><span class='in'>10</span><span>"Esto no lo hace nadie más": tu detalle distinto.</span></div></div>
+  <div class='errores'><h3>errores que conviene evitar</h3><ul class='tachas'><li>Cocina desordenada o sucia en el cuadro.</li><li>Tomas largas sin cortes: la gente se va.</li><li>Música fuerte que tapa el sonido real de la cocina.</li><li>Terminar sin mostrar el platillo final.</li><li>Enseñar lo que no se debe ver: elige qué mostrar.</li></ul></div>
+  
+  <div class='pie claro'><span>the formulab</span><span>la fórmula de contenido para restaurantes</span><span>07</span></div>
+</section>
+<section class='pg oscuro'>
+  <div class='pill lima'>FÓRMULA N.º 03</div>
+  <h1 class='h-formula'>la gente</h1>
+  <div class='mano grande' style='color:#EF18D6'>tu equipo y tus clientes</div>
+  <p class='lead claro-txt' style='max-width:780px'>La gente genera confianza, y la confianza es lo que hace que alguien <b>te escriba para reservar</b>. Antes de ir a un lugar nuevo, la gente quiere saber quién está detrás y cómo se la pasan otros ahí.</p>
+  <div class='deco-tubo'><svg class='tubo' width='110' height='330' viewBox='0 0 110 330' style='transform:rotate(12deg)'><defs><clipPath id='c110120.99'><path d='M22.0 34 L22.0 280 Q22.0 322 55.0 322 Q88.0 322 88.0 280 L88.0 34 Z'/></clipPath></defs><g clip-path='url(#c110120.99)'><path d='M0 42.6 Q27.5 32.6 55.0 42.6 T110 42.6 L110 330 L0 330 Z' fill='#EF18D6'/><circle cx='46.199999999999996' cy='270' r='6.6' fill='#fff'/><circle cx='66.0' cy='220' r='4.95' fill='#fff'/></g><path d='M22.0 34 L22.0 280 Q22.0 322 55.0 322 Q88.0 322 88.0 280 L88.0 34' stroke='#fff' stroke-width='9.9' fill='none' stroke-linejoin='round'/><rect x='8.8' y='14' width='92.39999999999999' height='22.0' rx='11.0' stroke='#fff' stroke-width='9.9' fill='none'/></svg></div>
+  <div class='cols'>
+    <div class='card-osc'><h3>por qué funciona</h3><ul class='puntos'><li>Las personas conectan con personas, no con logotipos.</li><li>Ver a otros disfrutando quita el miedo a probar algo nuevo.</li><li>Tu equipo es lo único que nadie puede copiar.</li></ul></div>
+    <div class='card-osc'><h3>cómo grabarlo</h3><ol class='pasos'><li><span class="n">1</span><span>Un video por persona del equipo: nombre, qué hace, desde cuándo, su favorito.</span></li><li><span class="n">2</span><span>Grábalos haciendo lo suyo, no posando.</span></li><li><span class="n">3</span><span>Con clientes, pide permiso antes de grabar y de publicar.</span></li><li><span class="n">4</span><span>Graba reacciones reales: primer bocado, brindis, pastel.</span></li><li><span class="n">5</span><span>Habla tú a cámara de vez en cuando.</span></li><li><span class="n">6</span><span>Las preguntas que te hacen por mensaje son ideas de video.</span></li></ol></div>
+  </div>
+  <div class='pie oscuro'><span>the formulab</span><span>la fórmula de contenido para restaurantes</span><span>08</span></div>
+</section>
+<section class='pg claro'>
+  <div class='pill lima'>FÓRMULA N.º 03 · LA GENTE</div>
+  <h2>10 ideas <span class='mano' style='color:#EF18D6'>listas para grabar</span></h2>
+  <div class='ideas'><div class='idea'><span class='in'>01</span><span>"Conoce a quien hace tus tacos" en 20 segundos.</span></div><div class='idea'><span class='in'>02</span><span>El mesero que se sabe el pedido de cada cliente.</span></div><div class='idea'><span class='in'>03</span><span>El cliente que viene cada semana desde hace años.</span></div><div class='idea'><span class='in'>04</span><span>Un cumpleaños o aniversario en tu mesa (con permiso).</span></div><div class='idea'><span class='in'>05</span><span>La reacción del primer bocado de alguien nuevo.</span></div><div class='idea'><span class='in'>06</span><span>"Un día con el equipo", de la apertura al cierre.</span></div><div class='idea'><span class='in'>07</span><span>Tú contando cómo nació el restaurante.</span></div><div class='idea'><span class='in'>08</span><span>Responder la pregunta que más te hacen.</span></div><div class='idea'><span class='in'>09</span><span>El equipo probando el platillo nuevo.</span></div><div class='idea'><span class='in'>10</span><span>"Lo que más nos piden y por qué".</span></div></div>
+  <div class='errores'><h3>errores que conviene evitar</h3><ul class='tachas'><li>Grabar clientes sin su permiso.</li><li>Guiones aprendidos de memoria: se siente falso.</li><li>Solo mostrar al dueño: el equipo también es la marca.</li><li>Olvidar decir cómo reservar.</li></ul></div>
+  <div class='dm'><span>¿tienen mesa para hoy?</span></div>
+  <div class='pie claro'><span>the formulab</span><span>la fórmula de contenido para restaurantes</span><span>09</span></div>
+</section>
+<section class='pg claro'>
+  <div class='pill lima'>EL CALENDARIO</div>
+  <h2>3 videos por semana, <span class='mano' style='color:#EF18D6'>12 al mes</span></h2>
+  <p class='lead'>Uno de cada fórmula y se repite la rotación. Es suficiente para que tu cuenta se mueva sin que grabar se vuelva un segundo trabajo.</p>
+  <div class='semana'>
+    <div class='dia'><span class='dn'>lunes</span><span class='df'>02 · el proceso</span><span class='dp'>arranca la semana mostrando el trabajo</span></div>
+    <div class='dia'><span class='dn'>miércoles</span><span class='df'>03 · la gente</span><span class='dp'>confianza para planear la salida</span></div>
+    <div class='dia acento'><span class='dn'>viernes</span><span class='df'>01 · el antojo</span><span class='dp'>justo cuando se decide a dónde ir</span></div>
+  </div>
+  <h3 class='mt'>tu primer mes</h3>
+  <table class='mes'>
+    <tr><th></th><th>lunes · proceso</th><th>miércoles · gente</th><th>viernes · antojo</th></tr>
+    <tr><td>sem 1</td><td>Cómo hacemos nuestra salsa</td><td>Conoce a quien cocina</td><td>El platillo más pedido</td></tr>
+    <tr><td>sem 2</td><td>La cocina antes de abrir</td><td>El cliente de cada semana</td><td>El corte del postre</td></tr>
+    <tr><td>sem 3</td><td>El ingrediente del mercado</td><td>Cómo nació el lugar</td><td>El primer bocado en cámara lenta</td></tr>
+    <tr><td>sem 4</td><td>El emplatado estrella</td><td>La pregunta que más te hacen</td><td>El que nadie pide y debería</td></tr>
+  </table>
+  <div class='tips2'>
+    <div><h3>graba en lote</h3><p>Una mañana a la semana, antes de abrir, para los tres videos. Graba de más: las tomas extra te salvan los días sin tiempo.</p></div>
+    <div><h3>después del primer mes</h3><p>Sube a 4 o 5 por semana. Haz más de lo que más se guardó y compartió, y vuélvelo serie fija: "el platillo del viernes".</p></div>
+  </div>
+  <div class='pie claro'><span>the formulab</span><span>la fórmula de contenido para restaurantes</span><span>10</span></div>
+</section>
+<section class='pg oscuro'>
+  <div class='pill lima'>CÓMO GRABAR CON CELULAR</div>
+  <h2 class='blanco'>sin cámara ni equipo: <span class='mano' style='color:#EF18D6'>lo que se nota es el cuidado</span></h2>
+  <div class='grid6'><div class='gcard'><h3>luz</h3><ul class='puntos'><li>Luz natural primero: ventana, terraza o puerta abierta.</li><li>Nada de focos amarillos, luces mezcladas ni flash.</li><li>De noche, acércate a la luz más blanca del lugar.</li></ul></div><div class='gcard'><h3>encuadre</h3><ul class='puntos'><li>Siempre vertical, pantalla completa.</li><li>Deja aire arriba y abajo para textos y botones.</li><li>Comida: de cerca. Personas: de la cintura para arriba.</li></ul></div><div class='gcard'><h3>sonido</h3><ul class='puntos'><li>Si alguien habla: lugar sin ruido o micrófono de solapa.</li><li>El sonido real de la cocina vale oro.</li><li>La música, bajita y desde la app.</li></ul></div><div class='gcard'><h3>tomas</h3><ul class='puntos'><li>Cortas: de 2 a 5 segundos.</li><li>De 3 a 8 tomas por video, ángulos distintos.</li><li>Mano firme o celular apoyado; movimientos lentos.</li></ul></div><div class='gcard'><h3>los primeros 2 segundos</h3><ul class='puntos'><li>La toma más fuerte va primero, sin logo ni intro.</li><li>Un texto arriba que diga de qué trata.</li><li>Si alguien habla, la primera frase es el gancho.</li></ul></div><div class='gcard'><h3>texto y edición</h3><ul class='puntos'><li>Textos de 3 a 6 palabras, grandes y legibles.</li><li>Subtítulos cuando alguien habla.</li><li>Cambio de toma cada 1.5 a 3 s; color natural, sin filtros.</li></ul></div></div>
+  <img class='st-mano' src='img/mano-camara.png'>
+  <div class='pie oscuro'><span>the formulab</span><span>la fórmula de contenido para restaurantes</span><span>11</span></div>
+</section>
+<section class='pg claro'>
+  <div class='pill magenta'>HOOKS PARA COPIAR</div>
+  <h2>dilo en menos de <span class='mano' style='color:#EF18D6'>2 segundos</span></h2>
+  <p class='lead'>Cópialos tal cual o cambia el platillo y el nombre. Van arriba, en texto, desde el primer cuadro.</p>
+  <div class='hooks'>
+    <div class='hook'><div class='pill' style='background:#C8F026;color:#19191E'>01 · EL ANTOJO</div><p>“Si solo pides una cosa aquí, que sea esta”</p><p>“El platillo que más piden y nadie se arrepiente”</p><p>“Esto pasa cuando partes nuestro [platillo]”</p><p>“No lo veas con hambre”</p><p>“El que nadie pide y debería”</p></div>
+    <div class='hook'><div class='pill' style='background:#FDE4FA;color:#19191E'>02 · EL PROCESO</div><p>“Esto lleva [X] horas y así se hace”</p><p>“Lo que no ves de tu [platillo] favorito”</p><p>“5 am en nuestra cocina”</p><p>“Nuestra salsa, de principio a fin”</p><p>“Por esto nuestro [platillo] sabe diferente”</p></div>
+    <div class='hook'><div class='pill' style='background:#C8F026;color:#19191E'>03 · LA GENTE</div><p>“Conoce a quien hace tus [platillo]”</p><p>“Viene cada semana desde [año]”</p><p>“La pregunta que más nos hacen”</p><p>“Así empezó este lugar”</p><p>“Su primer bocado aquí”</p></div>
+  </div>
+  <div class='pie claro'><span>the formulab</span><span>la fórmula de contenido para restaurantes</span><span>12</span></div>
+</section>
+<section class='pg claro'>
+  <div class='pill lima'>CAPTIONS</div>
+  <h2 class='h-sm'>una frase que se antoje + <span class='mano' style='color:#EF18D6'>un detalle que no se ve</span> + una invitación</h2>
+  <div class='captions'>
+    <div class='cap'><b>antojo</b>“El [platillo] que se termina primero cada viernes. Lo hacemos con [ingrediente] y se sirve recién hecho. Escríbenos por mensaje para apartar tu mesa.”</div>
+    <div class='cap'><b>proceso</b>“Nuestra salsa lleva [X] horas y [ingrediente] del mercado de [lugar]. Por eso sabe así. ¿Ya la probaste?”</div>
+    <div class='cap'><b>gente</b>“Ella es [nombre] y lleva [X] años en nuestra cocina. Su favorito del menú: [platillo]. Ven a saludarla.”</div>
+  </div>
+  <div class='check'><h3>checklist antes de publicar</h3><ul><li><span class='box'></span>Los primeros 2 segundos muestran lo más fuerte, sin intro.</li><li><span class='box'></span>Hay un texto arriba que dice de qué trata.</li><li><span class='box'></span>Vertical, con buena luz y la lente limpia.</li><li><span class='box'></span>La comida se ve de su color real, sin filtros.</li><li><span class='box'></span>Tomas de 2 a 5 segundos, sin silencios.</li><li><span class='box'></span>Subtítulos si alguien habla.</li><li><span class='box'></span>Música bajita que no tapa la voz ni la cocina.</li><li><span class='box'></span>Textos lejos de los bordes y de los botones.</li><li><span class='box'></span>Todas las personas que salen dieron permiso.</li><li><span class='box'></span>El caption trae un detalle extra y una invitación.</li><li><span class='box'></span>Le toca a la fórmula correcta del calendario.</li></ul></div>
+  <div class='pie claro'><span>the formulab</span><span>la fórmula de contenido para restaurantes</span><span>13</span></div>
+</section>
+<section class='pg magenta-bg cierre'>
+  <div class='pill oscuro-pill'>¿LO HACEMOS CONTIGO?</div>
+  <h1 class='h-cierre'>la fórmula de<br>tu restaurante</h1>
+  <div class='mano' style='color:#19191E;font-size:56px;margin:8px 0 26px;max-width:800px;line-height:1.05'>grabada con celular,<br>editada para que se antoje</div>
+  <div class='pasos-cierre'>
+    <div><span class='fn'>01</span><b>diagnóstico</b><p>Revisamos tu cuenta y lo que hace único a tu restaurante.</p></div>
+    <div><span class='fn'>02</span><b>tu fórmula</b><p>Tus series de antojo, proceso y gente con un calendario a tu medida.</p></div>
+    <div><span class='fn'>03</span><b>producción</b><p>Grabamos y editamos contigo, o le enseñamos a tu equipo.</p></div>
+  </div>
+  <div class='cta'>escríbenos por mensaje directo</div>
+  <div class='logo-card'><img src='img/logo.png'><span>contenido orgánico que no se siente planeado.</span></div>
+  <div class='cierre-tubo'><svg class='tubo' width='100' height='300' viewBox='0 0 100 300' style='transform:rotate(14deg)'><defs><clipPath id='c100140.6'><path d='M20.0 34 L20.0 250 Q20.0 292 50.0 292 Q80.0 292 80.0 250 L80.0 34 Z'/></clipPath></defs><g clip-path='url(#c100140.6)'><path d='M0 132.0 Q25.0 122.0 50.0 132.0 T100 132.0 L100 300 L0 300 Z' fill='#C8F026'/><circle cx='42.0' cy='240' r='6.0' fill='#19191E'/><circle cx='60.0' cy='190' r='4.5' fill='#19191E'/></g><path d='M20.0 34 L20.0 250 Q20.0 292 50.0 292 Q80.0 292 80.0 250 L80.0 34' stroke='#19191E' stroke-width='9.0' fill='none' stroke-linejoin='round'/><rect x='8.0' y='14' width='84.0' height='20.0' rx='10.0' stroke='#19191E' stroke-width='9.0' fill='none'/></svg></div>
+</section></body></html>
