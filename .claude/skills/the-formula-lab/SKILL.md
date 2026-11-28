@@ -1,0 +1,114 @@
+---
+name: the-formula-lab
+description: Estilo de edición de los reels de The Formula Lab / the formulab (cuenta propia del laboratorio creativo de Pau): magenta, lima y charcoal; grotesca pesada en minúsculas + una palabra por frase en Caveat; textos que se escriben letra por letra con sonido de tecla real, palabras y chips que entran con clic, tubo de ensayo que se llena por paso, stickers del brand kit usados muy poco y solo cuando dicen algo; video limpio (audio sin ruido, color neutro, dientes blancos sutiles). Úsalo siempre que Pau pida un video, reel, storyboard o cambio para The Formula Lab, the formulab o "The Formula", junto con editor-reels (repo PauTheCreative) para el proceso técnico.
+---
+
+# Reels de The Formula Lab (the formulab)
+
+the formulab es el laboratorio creativo de Pau (contenido orgánico para restaurantes y marcas personales). Su cuenta es la prueba de lo que venden: **grabado con celular, sin superproducción**, y la creatividad vive en la edición.
+
+- **Nunca uses el brand kit personal de Pau** (rosa, vino, matcha, Fraunces, Caveat Brush) ni el look de Mau Fuentes (azul, Montserrat al pecho) o de Yamamoto (rojo, serif clásica). Este estilo es otro.
+- Para el proceso técnico (instalar, transcribir, cortar pausas, render, panel de aprobación, entrega) sigue la skill `editor-reels` del repo **PauTheCreative** (`editor-video/`). Esta skill define **cómo se ve, se mueve y suena** un reel de the formulab.
+- Si está disponible la skill `edicion-video-formulab` (identidad de la cuenta), es compatible con esta. Aquí está lo que Pau **aprobó en video**, y eso manda.
+
+## Ejemplo aprobado
+
+- **Reel 01 · "tu plan de contenido en 90 segundos"** (56 s, hablado a cámara, 3 tipos de contenido para restaurantes + CTA "comenta PLAN").
+  - Código: `codigo/src/formulab/FL01.tsx` + `marca.ts` + `fl01-palabras.json`. En PauTheCreative vive en `editor-video/src/formulab/` (composición `FL01` en `src/Root.tsx`). Es la base: copia a `FL02.tsx` y cambia datos y tiempos.
+  - Cuadros del video aprobado: `referencias/fl01-aprobado.jpg`. **Míralo con Read antes de empezar.**
+  - Panel de aprobación (storyboard): `storyboard/index.html` (colección `formulab_fl01_v3`).
+- **Inspiración que eligió Pau:** un reel de una creadora de "ChatGPT como estratega de contenido" (`referencias/inspiracion.md`). De ahí salieron el ritmo, los textos que se escriben con teclado, las palabras que aparecen con clic y **los sonidos** (Pau pidió usarlos tal cual). Nunca metas imagen ni voz de otra creadora en el video.
+
+## Colores (solo estos, sin degradados ni multicolor)
+
+| Token | Hex | Uso en video |
+|---|---|---|
+| magenta | `#EF18D6` | protagonista: palabra clave en Caveat, tachones, líquido del tubo, botón de enviar, etiqueta "EL ERROR" |
+| lima | `#C8F026` | acento en dosis chicas: pastillas "FÓRMULA N.º 0X", "COMENTA", resumen, palabras en Caveat sobre fondo oscuro |
+| charcoal | `#19191E` | tarjetas de texto y chips; texto sobre magenta o lima |
+| magenta deep | `#B0109F` | texto chico ("¡enviado!") |
+| magenta tint | `#FDE4FA` | chips claros (datos: "tu equipo", "el proceso") |
+| paper | `#FAF7F9` | fondo del cierre con logo |
+| blanco | `#FFFFFF` | texto sobre charcoal y subtítulos |
+
+Magenta manda; la lima nunca ocupa más que el magenta en el mismo cuadro.
+
+## Tipografía
+
+- **Grotesca: Inter Tight** (`@fontsource/inter-tight` 300/400/700/800), sustituto libre de Helvetica Neue (la del logo). Siempre en **minúsculas**, apretada (`letter-spacing` −1 a −3 px). Etiquetas en MAYÚSCULAS chicas con tracking 4 px.
+- **Caveat 700** (`@fontsource/caveat`): el "condimento". **Una palabra o frase corta por frase**, 20–30 % más grande que la base, rotada −3/−4°, en magenta (o lima sobre oscuro). Nunca párrafos.
+- Juego de pesos en el subtítulo: palabras de relleno (≤3 letras) en 400 y más chicas; el resto en 800.
+
+## Subtítulos
+
+- **Una palabra a la vez a la altura del pecho** (`top` ≈ 1318), centrada, blanca, sin contorno, con sombra suave en 3 capas (se lee sobre la playera de rayas).
+- Las palabras de `CLAVES` cambian a Caveat magenta/lima con rebote (ej.: antoja, close-up, scroll, proceso, confianza, reservar, mesas, plan).
+
+## Motion graphics (todo sale del brand kit)
+
+- **Tarjeta charcoal que se escribe letra por letra con cursor `|`** (Inter Tight 800, ~80–92 px): el título del gancho y el de cada paso. Cada letra = un sonido de tecla.
+- **Pastilla lima "FÓRMULA N.º 0X"** que cae con rebote encima de la tarjeta al empezar cada punto (no "01 · …" de capítulo: es etiqueta de laboratorio).
+- **Chips que entran con clic** en la palabra que los nombra, regados arriba de la cabeza (y ≈ 300–560), ligeramente rotados. Charcoal, tint o lima.
+- **Tachón magenta**: una barra continua de 8 px que se extiende de izquierda a derecha (`scaleX`), cruzando la palabra por el centro, y el texto se apaga un poco. (Pau rechazó el tachón con SVG que salía en pedacitos.)
+- **Notas a mano en Caveat** que se escriben solas (revelado con `clipPath`), con flecha opcional que se dibuja.
+- **Tubo de ensayo** (trazo blanco del logo, líquido magenta con ola) a la derecha que se llena 1/3 → 2/3 → 3/3 con cada fórmula.
+- **DM que llega** ("¿tienen mesa para hoy?") cuando se habla de que te escriban.
+- **CTA**: pastilla "COMENTA" + caja de comentario blanca donde se escribe la palabra (tecla por letra), cursor cromado que da clic en el botón magenta de enviar → "¡enviado!" + "te mando el plan *escrito*", y sello giratorio "CONTENIDO ORGÁNICO · THE FORMULAB".
+- **Burbujas** (círculos magenta/lima/blanco, relleno o contorno) solo en el gancho y en el cierre.
+- **Cierre (2 s)**: fondo paper, logo con rebote (nunca recoloreado ni animado letra por letra) y "contenido que no se siente planeado" en Caveat magenta.
+- Máximo dos elementos animados a la vez; nunca encima de la cara ni del subtítulo.
+
+## Stickers (Pau: "muy esporádicamente e intelectualmente")
+
+- **Máximo 2–3 por reel, y solo si dicen algo literal o son un chiste** con lo que se está diciendo. Nunca de adorno.
+- En FL01 quedaron: **cursor cromado que hace scroll** en "detiene el scroll" y **cursor que da clic en enviar** en el CTA.
+- **Rechazados en FL01**: botón "Start" en "para empezar" ("no viene al caso"); también se quitaron destello, reloj, exclamación, lupa, molécula y burbujas 3D por exceso.
+- Archivos (fondo transparente, sin halos ni huecos blancos):
+  - `marca/stickers-3d/`: cromo y vidrio del brand board (adn, átomo, burbuja, carpeta, cerebro, cursor, exclamación, lupa con lente de vidrio, molécula).
+  - `marca/stickers/`: audífonos, mano, papel roto (marco con hueco transparente), ticket arrugado, tecla "End", botón "Start", herramientas de Paint, cámara (marco con pantalla transparente), destello cromado, estrellas rosas (grupo y 7 piezas), y del collage halftone: megáfono con mano, globos de chat, foco, ojo, explosión, boca con megáfono, exclamación de papel, reloj, rayo, mano con cámara, globo amarillo.
+- Para recortar nuevos: `codigo/scripts/recortar_stickers.py` (rembg isnet + limpieza de borde; `--modo plano` para gráficos/pixel art; `--separar` para hojas con varios; `--rellenar` para vidrio/burbujas). Revisa siempre la hoja sobre charcoal **y** sobre magenta antes de usarlos.
+
+## Sonidos (Pau: "cópialos tal cual" del reel de referencia)
+
+En `sonidos/sfx-ref/`, separados de la voz con Demucs (`htdemucs`) y recortados uno por uno:
+- `tecla-01…10`: teclas reales; **una por letra** que se escribe (rotando, volumen 0.3–0.45, 55 ms por letra).
+- `clic-palabra-1…3`: el "tock" (~820 Hz) cuando entra una palabra, chip, nota, etiqueta o nivel del tubo.
+- `clic-icono-1…3`: clic de mouse (cursor que hace scroll, enviar).
+- `brillo-titulo`: destello al primer cuadro y en el cierre. `ping-foto`: el DM. `brillo-pin`, `destello-2027`, `tecleo-1/2`: extras.
+- `sonidos/sintetizados/obturador.wav` (hecho con numpy) para el "clic de cámara" del close-up, con flash blanco y acercamiento fuerte.
+- Voz siempre por encima; master a −14 LUFS con limitador (`final.sh`).
+
+## Limpieza del video (pedida por Pau: "profesional y limpio, muy sutil")
+
+- **Audio**: `highpass=f=85,lowpass=f=15000,afftdn=nr=12:nf=-50:tn=1,agate=threshold=0.012:ratio=1.6:attack=8:release=250,equalizer=f=250:t=q:w=1.2:g=-2.5,equalizer=f=3500:t=q:w=1.5:g=2,deesser=i=0.25,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=150:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=9`
+- **Color neutro, nunca amarillo** (Pau rechazó el tono cálido; su cuarto ya sale amarillento): `hqdn3d=1.5:1.5:3:3,colorbalance=rm=-0.02:gm=-0.005:bm=0.05:rh=-0.03:gh=-0.01:bh=0.05,curves=master='0/0 0.25/0.28 0.5/0.53 0.8/0.83 1/1',eq=contrast=1.04:saturation=1.04:gamma=1.03,unsharp=5:5:0.35:5:5:0`. Mide la pared: debe quedar casi gris (R≈G≈B).
+- **Dientes** más blancos, sutil y solo dentro de la boca: `codigo/scripts/dientes.py base.mp4 salida.mp4 --fuerza 0.85 --luz 12` (MediaPipe Face Landmarker; modelo en `~/video-tools/modelos/face_landmarker.task`; necesita `libegl1 libgles2`). Prueba primero con `--prueba 2,27,44` y mira el antes/después.
+
+## Cortes (Pau: "que no se vea cuando empiezo o termino de grabar, sin cortar palabras")
+
+- Pau graba **varios clips** (uno por bloque) y a veces repite el gancho: elige la mejor toma (sin trabarse) y descarta las otras.
+- Recorta **cada clip por separado** antes de unir: `silencedetect=noise=-38dB:d=0.12`, confirma con whisper sobre el pedacito (whisper inventa frases en silencio, p. ej. "¡Suscríbete…"), y deja ~0.08 s antes de la primera palabra y ~0.1 s después de la última. Revisa los cuadros de cada borde (que no esté estirando la mano al celular).
+- Luego `corte_base.py` solo con las pausas internas ≥ 0.35 s.
+- Si cambias el corte después de animar, remapea todos los tiempos con las palabras como anclas (difflib entre transcripciones viejas y nuevas) en vez de rehacerlos a mano.
+
+## Estructura (reel educativo hablado a cámara)
+
+1. **Gancho (0–4.5 s)**: pastilla lima de a quién va ("PARA RESTAURANTES") + tarjeta que se escribe con la promesa + remate en Caveat magenta.
+2. **Retención**: "ojo con el n.º 3" (tarjeta que se escribe) + nota "quédate hasta el final" con flecha.
+3. **El error**: etiqueta magenta + chips de lo que hacen mal → tachones → la frase buena en Caveat.
+4. **Fórmulas 01–03**: pastilla lima + tarjeta que se escribe con la palabra clave en Caveat + chips/nota + tubo que se llena.
+5. **En pocas palabras**: resumen en 3 pastillas lima + lo que dejan atrás tachado + beneficio en Caveat.
+6. **CTA**: comenta la palabra → caja de comentario + enviar + sello.
+7. **Cierre** con logo (2 s).
+
+Acercamientos por frase (jump cuts) alternando 1.0 / 1.12–1.14, con empujoncito de 4 cuadros; 1.28 con flash en el close-up.
+
+## Lo que Pau rechazó (no lo repitas)
+
+- Color cálido / amarillento.
+- Sonidos sintetizados "parecidos": quiere **los de la referencia**.
+- Stickers de más o sin sentido (el "Start" en "para empezar").
+- Stickers con fondos blancos, halos o huecos mal cortados.
+- Tachones que no cruzan la palabra completa.
+- Que se vea el inicio/fin de cada grabación o que se corten palabras.
+- Dientes amarillos.

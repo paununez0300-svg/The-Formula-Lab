@@ -1,0 +1,314 @@
+<title>Storyboard · Plan en 90 segundos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter+Tight:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: mesa de revisión — video completo arriba, luego una tira de momentos; cada uno se reproduce y se aprueba ahí mismo. Paleta de the formulab (un solo tema, a propósito). */
+:root {
+  --rosa: #EF18D6;
+  --vino: #19191E;
+  --latte: #C8F026;
+  --matcha: #19191E;
+  --crema: #FAF7F9;
+  --tinta: #19191E;
+  --linea: #E6DDE4;
+  --suave: #5E5E68;
+  --blanco: #FFFFFF;
+  --f-titulo: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --f-cuerpo: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --f-mano: 'Caveat', 'Comic Sans MS', cursive;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--crema); color: var(--tinta); font-family: var(--f-cuerpo); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px;
+}
+.wrap { max-width: 980px; margin: 0 auto; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, textarea:focus-visible { outline: 3px solid var(--matcha); outline-offset: 2px; }
+
+header.top {
+  background: var(--tinta); color: var(--blanco);
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 36px 32px;
+}
+.hero { display: grid; grid-template-columns: 1fr 240px; gap: 28px; align-items: center; }
+.hero > div { min-width: 0; }
+.eyebrow { font-weight: 700; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--latte); }
+h1 { font-family: var(--f-titulo); font-weight: 800; font-size: clamp(38px, 6.5vw, 64px); line-height: .95; letter-spacing: -.03em; color: var(--blanco); margin: 10px 0 6px; text-wrap: balance; }
+.mano { font-family: var(--f-mano); font-weight: 700; color: var(--rosa); font-size: 26px; transform: rotate(-3deg); display: inline-block; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip { background: var(--crema); color: var(--vino); border-radius: 999px; padding: 4px 14px; font-weight: 500; font-size: 14px; font-variant-numeric: tabular-nums; }
+.full video { width: 100%; max-width: 240px; aspect-ratio: 9 / 16; border-radius: 16px; background: var(--tinta); display: block; box-shadow: 0 14px 34px rgba(94,15,47,.25); }
+
+.progreso { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--crema); padding-block: 14px; border-bottom: 1.5px solid var(--linea); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--crema); }
+.prow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.barra { flex: 1 1 220px; height: 12px; background: var(--linea); border-radius: 99px; overflow: hidden; display: flex; }
+.barra i { display: block; height: 100%; transition: width .3s; }
+.barra .ok { background: var(--matcha); }
+.barra .cm { background: var(--vino); }
+.cuenta { font-weight: 700; color: var(--vino); font-variant-numeric: tabular-nums; }
+.filtros { display: flex; gap: 6px; flex-wrap: wrap; }
+.filtros button { border: 1.5px solid var(--linea); background: var(--blanco); color: var(--tinta); border-radius: 99px; padding: 4px 14px; font-size: 14px; }
+.filtros button[aria-pressed="true"] { background: var(--vino); color: var(--rosa); border-color: var(--vino); }
+.aviso { font-size: 13px; color: var(--suave); margin: 8px 0 0; }
+
+section.inspo { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 26px 0 0; }
+.inspo .box { border: 1.5px solid var(--linea); border-radius: 14px; padding: 16px 18px; background: var(--blanco); min-width: 0; }
+.inspo h2 { font-family: var(--f-titulo); font-weight: 600; font-size: 19px; margin: 0 0 6px; color: var(--vino); }
+.inspo ul { margin: 0; padding-left: 18px; color: var(--suave); font-size: 15px; }
+
+h3.sec { font-family: var(--f-titulo); font-weight: 900; font-size: 30px; color: var(--vino); margin: 36px 0 4px; }
+p.sub { margin: 0 0 18px; color: var(--suave); }
+
+ol.beats { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.beat { display: grid; grid-template-columns: 170px 1fr; gap: 22px; background: var(--blanco); border: 1.5px solid var(--linea); border-radius: 16px; padding: 14px; align-items: start; transition: border-color .2s; }
+.beat[data-estado="aprobado"] { border-color: var(--matcha); }
+.beat[data-estado="cambio"] { border-color: var(--vino); }
+.clip { position: relative; width: 170px; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: var(--tinta); }
+.clip video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.clip .play { position: absolute; inset: 0; border: 0; background: rgba(38,16,27,.18); display: flex; align-items: center; justify-content: center; }
+.clip .play span { width: 58px; height: 58px; border-radius: 50%; background: var(--rosa); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(38,16,27,.35); }
+.clip .play svg { margin-left: 4px; }
+.clip.sonando .play { display: none; }
+.num { position: absolute; left: 8px; top: 8px; background: var(--vino); color: var(--rosa); font-weight: 700; font-size: 12px; border-radius: 99px; padding: 1px 9px; pointer-events: none; }
+.body { min-width: 0; padding-top: 2px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 10px; }
+.tc { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 13px; color: var(--vino); background: var(--rosa); border-radius: 999px; padding: 2px 10px; }
+.name { font-family: var(--f-titulo); font-weight: 600; font-size: 22px; }
+.estado { margin-left: auto; font-size: 13px; font-weight: 700; border-radius: 99px; padding: 2px 10px; }
+.estado.ok { background: var(--latte); color: var(--matcha); }
+.estado.cm { background: var(--vino); color: var(--rosa); }
+.estado.pd { background: var(--crema); color: var(--suave); }
+.dice { font-family: var(--f-titulo); font-style: italic; color: var(--suave); margin: 6px 0 10px; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 5px 14px; margin: 0; font-size: 15px; }
+dt { font-weight: 700; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--matcha); padding-top: 3px; }
+dd { margin: 0; min-width: 0; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.btn { border-radius: 99px; padding: 7px 18px; font-weight: 700; font-size: 14px; border: 2px solid var(--vino); }
+.btn.aprobar { background: var(--matcha); border-color: var(--matcha); color: var(--blanco); }
+.btn.cambio { background: var(--blanco); color: var(--vino); }
+.btn[aria-pressed="true"].cambio { background: var(--vino); color: var(--rosa); }
+.btn:disabled { opacity: .5; cursor: default; }
+.nota { margin-top: 10px; display: grid; gap: 8px; }
+.nota textarea { width: 100%; min-height: 70px; border: 1.5px solid var(--linea); border-radius: 12px; padding: 10px 12px; font: inherit; background: var(--crema); color: var(--tinta); resize: vertical; }
+.nota .guardar { justify-self: start; background: var(--vino); color: var(--rosa); }
+.nota-guardada { margin-top: 10px; background: var(--rosa); color: var(--vino); border-radius: 10px; padding: 8px 12px; font-size: 14px; }
+
+.final { margin-top: 32px; background: var(--vino); color: var(--crema); border-radius: 18px; padding: 24px; }
+.final h3 { font-family: var(--f-titulo); font-weight: 900; font-size: 28px; color: var(--rosa); margin: 0 0 6px; }
+.final p { margin: 4px 0; }
+.final .btn { margin-top: 12px; background: var(--latte); color: var(--vino); border-color: var(--latte); }
+
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; }
+  .full video { max-width: 200px; }
+}
+@media (max-width: 520px) {
+  .beat { grid-template-columns: 112px 1fr; gap: 14px; }
+  .clip { width: 112px; }
+  .clip .play span { width: 44px; height: 44px; }
+  dl { grid-template-columns: 1fr; gap: 1px; }
+  dd { margin-bottom: 5px; }
+}
+@media (prefers-reduced-motion: reduce) { .barra i, .beat { transition: none; } }
+</style>
+
+<header class="top">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">the formulab · reel hablado · v3</div>
+      <h1>tu plan de contenido en 90 segundos</h1>
+      <span class="mano">pícale a cada momento para verlo ✦</span>
+      <div class="meta">
+        <span class="chip">56.2 s</span>
+        <span class="chip">1080 × 1920 · 30 fps</span>
+        <span class="chip">10 momentos</span>
+        <span class="chip">voz limpia + teclas y clics</span>
+      </div>
+    </div>
+    <div class="full"><video src="clips/completo.mp4" poster="img/b01.jpg" controls playsinline preload="none" aria-label="Video completo"></video></div>
+  </div>
+</header>
+
+<div class="progreso">
+  <div class="wrap">
+    <div class="prow">
+      <span class="cuenta" id="cuenta">0 de 10 aprobados</span>
+      <div class="barra" aria-hidden="true"><i class="ok" id="b-ok" style="width:0"></i><i class="cm" id="b-cm" style="width:0"></i></div>
+      <div class="filtros" role="group" aria-label="Filtrar momentos">
+        <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-f="pendiente" aria-pressed="false">Pendientes</button>
+        <button type="button" data-f="cambio" aria-pressed="false">Con cambios</button>
+      </div>
+    </div>
+    <p class="aviso" id="aviso">Cargando tus respuestas…</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="inspo" aria-label="Qué hay en esta versión">
+    <div class="box">
+      <h2>Lo nuevo en la v3</h2>
+      <ul>
+        <li>Sin el sticker de “Start” (tu nota del momento 3)</li>
+        <li>Tachones nuevos: una línea magenta continua que cruza cada palabra completa (momentos 4 y 8)</li>
+        <li>Dientes más blancos, sutil y solo dentro de la boca</li>
+        <li>Sonidos sacados del reel de referencia: sus teclas, sus clics de palabra, sus clics de ícono, su destello y su ping</li>
+      </ul>
+      <h2 style="margin-top:12px">Estilo the formulab</h2>
+      <ul>
+        <li>Magenta manda, lima en dosis chicas, tarjetas charcoal</li>
+        <li>Grotesca pesada en minúsculas + una palabra por frase en Caveat</li>
+        <li>Solo 2 stickers y cada uno dice algo: cursor que hace scroll en “scroll” y cursor que envía el comentario</li><li>Tubo de ensayo que se llena con cada fórmula</li><li>Cortes limpios: no se ve cuando empiezas o terminas de grabar</li>
+        <li>Audio limpio (sin ruido ni eco, voz al frente) y color neutro, sin amarillo</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Inspiración (el reel que mandaste)</h2>
+      <ul>
+        <li>Textos que se escriben con cursor y sonido de tecla en cada letra</li>
+        <li>Palabras e íconos que aparecen uno por uno con clic</li>
+        <li>Subtítulo de una palabra a la altura del pecho; número antes de cada punto</li>
+      </ul>
+    </div>
+  </section>
+
+  <h3 class="sec">Momento por momento</h3>
+  <p class="sub">Dale play a cada clip con sonido, luego aprueba o pide un cambio. Subtítulos palabra por palabra en todo el video, con la palabra clave en Caveat magenta o lima.</p>
+  <ol class="beats" id="beats"></ol>
+
+  <div class="final">
+    <h3 id="final-t">¿Todo listo?</h3>
+    <p id="final-p">Cuando termines, avísame en el chat. Yo leo aquí lo que aprobaste y lo que pediste cambiar.</p>
+    <button type="button" class="btn" id="aprobar-todo">Aprobar los pendientes</button>
+  </div>
+</main>
+
+<script>
+// Para un reel nuevo: cambia COLECCION (una por reel y versión), el título, los chips y BEATS (un objeto por momento).
+const COLECCION = 'formulab_fl01_v3';
+const BEATS = [
+  {id:'m01', tc:'0:00–0:05', name:'Gancho', dice:'“Si tienes un restaurante y neta no sabes qué subir, te voy a dar tu plan completo en solo 90 segundos.”', pantalla:'Pastilla lima “PARA RESTAURANTES” + tarjeta charcoal “tu plan de contenido” + “en 90 segundos” a mano en magenta', anim:'La pastilla cae; el título se escribe letra por letra con cursor; unas burbujitas suben a un lado', sonido:'Destello de la referencia + clic + tecla real en cada letra'},
+  {id:'m02', tc:'0:05–0:10', name:'Ojo con el n.º 3', dice:'“Y ojo, que el tercer tipo de contenido es el que hace que te escriban para reservar. Así que quédate hasta el final.”', pantalla:'Tarjeta “ojo con el n.º 3” + nota “quédate hasta el final” con flecha', anim:'Acercamiento; el texto se escribe; la nota se escribe sola y se dibuja la flecha', sonido:'Teclas + clic'},
+  {id:'m03', tc:'0:10–0:16', name:'El error', dice:'“Para empezar, el error está en subir puras fotos de promos y de tu menú, o sea, estar vendiendo todo el día.”', pantalla:'Pastilla magenta “EL ERROR” + chips charcoal “fotos de promos”, “tu menú”, “vender todo el día” regados arriba', anim:'Cada chip entra con rebote en la palabra que lo nombra', sonido:'Clic en cada chip'},
+  {id:'m04', tc:'0:16–0:20', name:'Lo que haces', dice:'“La gente no te sigue para ver tu menú, te sigue porque se le antoja lo que haces.”', pantalla:'Tachón magenta sobre los 3 chips + “lo que haces” a mano', anim:'Acercamiento; tachones uno por uno', sonido:'Clics'},
+  {id:'m05', tc:'0:19–0:26', name:'Fórmula n.º 01', dice:'“Número uno, el plato en close-up, que se antoje. Es lo que detiene el scroll: el antojo en primer plano.”', pantalla:'Pastilla “FÓRMULA N.º 01” + tarjeta “el plato en close-up” + tubo de ensayo 1/3 + cursor cromado que hace scroll', anim:'En “close-up” flash y acercamiento fuerte; el cursor hace scroll; el tubo se llena', sonido:'Teclas + obturador de cámara en “close-up” + doble clic de mouse en “scroll”'},
+  {id:'m06', tc:'0:26–0:34', name:'Fórmula n.º 02', dice:'“Número dos, el detrás de la cocina, o sea, el proceso…”', pantalla:'“FÓRMULA N.º 02” + “detrás de la cocina” + chip “el proceso” + “todavía más” en lima', anim:'Tubo a 2/3; chips y notas entran en su palabra', sonido:'Teclas + clics'},
+  {id:'m07', tc:'0:34–0:42', name:'Fórmula n.º 03', dice:'“Y tres, la gente, o sea, tu equipo, tus clientes. Es lo que genera confianza y hace que te escriban para reservar.”', pantalla:'“FÓRMULA N.º 03” + chips “tu equipo” / “tus clientes” + “confianza” en lima + mensaje “¿tienen mesa para hoy?”', anim:'Tubo lleno 3/3; el mensaje llega como DM', sonido:'Teclas + clics + ping de mensaje'},
+  {id:'m08', tc:'0:42–0:49', name:'En pocas palabras', dice:'“…ya no va a depender de promociones y va a empezar a llenar sus mesas gracias a su contenido.”', pantalla:'“EN POCAS PALABRAS” + resumen en 3 pastillas lima + “promociones” tachado + “llenar sus mesas” a mano', anim:'Las 3 pastillas entran una tras otra en “tres series”', sonido:'Clic por pastilla'},
+  {id:'m09', tc:'0:49–0:54', name:'Comenta PLAN', dice:'“Comenta la palabra plan y te mando el plan completo escrito para que lo copies tal cual.”', pantalla:'Pastilla “COMENTA” + caja de comentario donde se escribe “PLAN” + botón de enviar magenta + sello giratorio “CONTENIDO ORGÁNICO”', anim:'Se escribe PLAN; el cursor 3D da clic en enviar → “¡enviado!” + “te mando el plan escrito”', sonido:'Teclas + clic de mouse al enviar'},
+  {id:'m10', tc:'0:54–0:56', name:'Cierre', dice:'(sin voz)', pantalla:'Fondo claro con el logo de the formulab + “contenido que no se siente planeado” a mano', anim:'Logo con rebote (sin animar letra por letra); la frase se escribe; burbujas', sonido:'Destello'},
+];
+const ETQ = {aprobado: ['ok', 'Aprobado'], cambio: ['cm', 'Cambio pedido'], pendiente: ['pd', 'Pendiente']};
+const estado = {};   // id -> {estado, nota}
+let db = null, filtro = 'todos', guardando = false;
+const $ = (s, el = document) => el.querySelector(s);
+const PLAY = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 3 L19 11 L5 19 Z" fill="#5E0F2F"/></svg>';
+
+function card(b, i) {
+  const li = document.createElement('li');
+  li.className = 'beat'; li.id = b.id;
+  li.innerHTML = `
+    <div class="clip">
+      <video src="clips/${b.id}.mp4" poster="img/b${b.id.slice(1)}.jpg" playsinline preload="none" aria-label="Clip del momento ${i + 1}"></video>
+      <button type="button" class="play" aria-label="Reproducir momento ${i + 1}"><span>${PLAY}</span></button>
+      <span class="num">${i + 1}</span>
+    </div>
+    <div class="body">
+      <div class="head"><span class="tc"></span><span class="name"></span><span class="estado"></span></div>
+      <p class="dice"></p>
+      <dl><dt>Pantalla</dt><dd class="d-p"></dd><dt>Animación</dt><dd class="d-a"></dd><dt>Sonido</dt><dd class="d-s"></dd></dl>
+      <div class="acciones">
+        <button type="button" class="btn aprobar">Aprobar</button>
+        <button type="button" class="btn cambio" aria-pressed="false">Pedir cambio</button>
+      </div>
+      <div class="nota" hidden>
+        <label class="sr" for="nota-${b.id}" style="font-size:13px;color:var(--suave)">¿Qué le cambio a este momento?</label>
+        <textarea id="nota-${b.id}" placeholder="Ej.: otro texto, más lento, quita el sticker…"></textarea>
+        <button type="button" class="btn guardar">Guardar cambio</button>
+      </div>
+      <div class="nota-guardada" hidden></div>
+    </div>`;
+  $('.tc', li).textContent = b.tc; $('.name', li).textContent = b.name; $('.dice', li).textContent = b.dice;
+  $('.d-p', li).textContent = b.pantalla; $('.d-a', li).textContent = b.anim; $('.d-s', li).textContent = b.sonido;
+  const clip = $('.clip', li), v = $('video', li);
+  $('.play', li).addEventListener('click', () => {
+    document.querySelectorAll('.beats video').forEach(o => { if (o !== v) o.pause(); });
+    v.controls = true; clip.classList.add('sonando'); v.play().catch(() => {});
+  });
+  v.addEventListener('ended', () => { v.currentTime = 0; v.controls = false; clip.classList.remove('sonando'); });
+  $('.aprobar', li).addEventListener('click', () => guardar(b.id, {estado: 'aprobado', nota: ''}));
+  $('.cambio', li).addEventListener('click', () => {
+    const n = $('.nota', li); n.hidden = !n.hidden;
+    $('.cambio', li).setAttribute('aria-pressed', String(!n.hidden));
+    if (!n.hidden) { $('textarea', li).value = estado[b.id]?.nota || ''; $('textarea', li).focus(); }
+  });
+  $('.guardar', li).addEventListener('click', () => {
+    const t = $('textarea', li).value.trim();
+    if (!t) { $('textarea', li).focus(); return; }
+    guardar(b.id, {estado: 'cambio', nota: t});
+  });
+  return li;
+}
+
+function pintar() {
+  let ok = 0, cm = 0;
+  BEATS.forEach(b => {
+    const li = document.getElementById(b.id); const e = estado[b.id]?.estado || 'pendiente';
+    if (e === 'aprobado') ok++; if (e === 'cambio') cm++;
+    li.dataset.estado = e;
+    const tag = $('.estado', li); tag.className = 'estado ' + ETQ[e][0]; tag.textContent = ETQ[e][1];
+    const g = $('.nota-guardada', li);
+    if (e === 'cambio' && estado[b.id].nota) { g.hidden = false; g.textContent = 'Cambio pedido: ' + estado[b.id].nota; $('.nota', li).hidden = true; $('.cambio', li).setAttribute('aria-pressed', 'false'); }
+    else g.hidden = true;
+    $('.aprobar', li).textContent = e === 'aprobado' ? 'Aprobado ✓' : 'Aprobar';
+    li.hidden = !(filtro === 'todos' || filtro === e);
+  });
+  const n = BEATS.length;
+  $('#cuenta').textContent = `${ok} de ${n} aprobados` + (cm ? ` · ${cm} con cambio` : '');
+  $('#b-ok').style.width = (ok / n * 100) + '%'; $('#b-cm').style.width = (cm / n * 100) + '%';
+  const listo = ok === n;
+  $('#final-t').textContent = listo ? '¡Todo aprobado! ✦' : cm ? 'Hay cambios pedidos' : '¿Todo listo?';
+  $('#final-p').textContent = listo ? 'Avísame en el chat y exporto el video final.' : cm ? 'Avísame en el chat cuando termines y hago los cambios que pediste.' : 'Cuando termines, avísame en el chat. Yo leo aquí lo que aprobaste y lo que pediste cambiar.';
+  $('#aprobar-todo').hidden = ok + cm === n;
+}
+
+async function guardar(id, val) {
+  const previo = estado[id];
+  estado[id] = val; pintar();
+  if (!db) { try { localStorage.setItem(COLECCION + '-' + id, JSON.stringify(val)); } catch (e) {} return; }
+  try { await db.doc(COLECCION + '/' + id).set({...val, ts: Date.now()}); }
+  catch (e) { estado[id] = previo; pintar(); $('#aviso').textContent = 'No se pudo guardar. Intenta otra vez en un momento.'; }
+}
+
+document.querySelectorAll('.filtros button').forEach(btn => btn.addEventListener('click', () => {
+  filtro = btn.dataset.f;
+  document.querySelectorAll('.filtros button').forEach(o => o.setAttribute('aria-pressed', String(o === btn)));
+  pintar();
+}));
+$('#aprobar-todo').addEventListener('click', async () => {
+  for (const b of BEATS) if (!estado[b.id]) await guardar(b.id, {estado: 'aprobado', nota: ''});
+});
+
+const ol = $('#beats'); BEATS.forEach((b, i) => ol.appendChild(card(b, i))); pintar();
+
+(async () => {
+  const timer = setTimeout(() => { $('#aviso').textContent = 'No pude cargar tus respuestas; lo que marques se guarda solo en este navegador.'; }, 10000);
+  try { db = window.claude ? await window.claude.use('db') : null; } catch (e) { db = null; }
+  if (!db) {
+    clearTimeout(timer);
+    BEATS.forEach(b => { try { const v = JSON.parse(localStorage.getItem(COLECCION + '-' + b.id) || 'null'); if (v) estado[b.id] = v; } catch (e) {} });
+    $('#aviso').textContent = 'Lo que marques aquí se guarda solo en este navegador. Abre la página desde Claude para que yo lo vea.';
+    pintar(); return;
+  }
+  db.collection(COLECCION).onSnapshot(snap => {
+    clearTimeout(timer);
+    snap.docs.forEach(d => { const v = d.data(); if (v && v.estado) estado[d.id] = {estado: v.estado, nota: v.nota || ''}; });
+    $('#aviso').textContent = 'Tus respuestas se guardan solas y yo las puedo leer desde el chat.';
+    pintar();
+  }, () => { clearTimeout(timer); $('#aviso').textContent = 'No pude cargar tus respuestas. Recarga la página en un momento.'; });
+})();
+</script>
