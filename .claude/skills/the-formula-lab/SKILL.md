@@ -44,7 +44,21 @@ Magenta manda; la lima nunca ocupa más que el magenta en el mismo cuadro.
 - **Una palabra a la vez a la altura del pecho** (`top` ≈ 1318), centrada, blanca, sin contorno, con sombra suave en 3 capas (se lee sobre la playera de rayas).
 - Las palabras de `CLAVES` cambian a Caveat magenta/lima con rebote (ej.: antoja, close-up, scroll, proceso, confianza, reservar, mesas, plan).
 
+## Criterios de animación: que no parezca editado con IA (obligatorio en TODOS los videos)
+
+Pau los adoptó de una referencia (reel "5 criterios que le debes dar a Claude para que tus videos no parezcan editados con IA", nov 2026). Mandan sobre cualquier animación anterior de esta skill.
+
+1. **No sobreanimar: solo tres animaciones.** `slideLeft`, `slideUp` y `fadeIn` (y su salida). Nada de rebotes (`spring` con rebote), giros, temblores, escalas que se pasan ni elementos que se mecen. Si una animación no es una de las tres, no va.
+2. **Ease in + ease out en todo.** Todo arranca y frena suave con la misma curva (`EASE` = bezier 0.42, 0, 0.58, 1), ~0.45 s por entrada o salida. Nunca movimiento lineal ni cortes de golpe en gráficos.
+3. **Motion blur siempre.** Mientras algo se mueve lleva desenfoque proporcional a su velocidad; en reposo, cero. Ya viene en `slideLeft`/`slideUp` de `editor-video/src/movimiento.ts`.
+4. **Zonas seguras de la plataforma.** Pregunta o confirma para qué red es el video. Nada de texto ni gráficos en la interfaz: Instagram Reels deja libre `x 60–930, y 220–1500` (sin la barra de arriba, los botones de la derecha ni el caption de abajo); TikTok y Shorts en `ZONA_SEGURA`. Revisa cada gráfico con `dentroDeZona()` antes del render.
+5. **Identidad.** Usa solo las fuentes, colores y reglas de la marca (su skill) y respeta su lista de "lo que nunca debe hacer".
+
+**En código:** `import {slideLeft, slideUp, fadeIn, EASE, ZONA_SEGURA, dentroDeZona} from '../movimiento';` → `style={slideUp(frame, t0, {salida: hasta})}`. El texto que se escribe letra por letra (con tecla) sigue permitido, porque no es animación de movimiento; cada palabra que aparece puede entrar con `fadeIn`.
+
 ## Motion graphics (todo sale del brand kit)
+
+> Desde los criterios de animación (arriba): los elementos se conservan como **vocabulario visual**, pero ya no entran con rebote, giro ni temblor. Todo entra y sale con `slideLeft`, `slideUp` o `fadeIn` con ease y motion blur. Las descripciones de "rebote", "cae de golpe", "se mece" o "tiembla" de los reels 01–03 quedan como historial, no como regla.
 
 - **Tarjeta charcoal que se escribe letra por letra con cursor `|`** (Inter Tight 800, ~80–92 px): el título del gancho y el de cada paso. Cada letra = un sonido de tecla.
 - **Pastilla lima "FÓRMULA N.º 0X"** que cae con rebote encima de la tarjeta al empezar cada punto (no "01 · …" de capítulo: es etiqueta de laboratorio).
