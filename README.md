@@ -10,6 +10,7 @@ Todo lo necesario para editar los reels de **the formulab** (el laboratorio crea
 |---|---|
 | `.claude/skills/the-formula-lab/SKILL.md` | **La guía completa**: colores, tipografías, subtítulos, motion graphics, stickers, sonidos, limpieza de video, cortes, estructura y lo que Pau rechazó. Claude la usa automáticamente. |
 | `.claude/skills/the-formula-lab/referencias/` | Hoja de cuadros del reel aprobado (`fl01-aprobado.jpg`) e `inspiracion.md` (el reel que eligió Pau y de dónde salen los sonidos). |
+| `codigo/src/efectos.tsx` | Catálogo de 10 efectos (rompe el marco, órbita, celular con vida, gráfico que crece…) con los colores como props. |
 | `codigo/src/movimiento.ts` | Las 3 animaciones permitidas (slideLeft, slideUp, fadeIn) con ease in-out y motion blur + zonas seguras por plataforma. **Obligatorio en todo reel nuevo** (criterios de animación en la skill). |
 | `codigo/src/formulab/` | Composición de Remotion del reel 01 (`FL01.tsx`), identidad (`marca.ts`) y palabras con tiempos. |
 | `codigo/scripts/` | `recortar_stickers.py` (recorte limpio con IA), `dientes.py` (blanqueado sutil solo en la boca), `sonidos_formulab.py` (obturador y sonidos sintetizados), filtros de limpieza de audio y color. |
@@ -39,3 +40,7 @@ Tipografía: Inter Tight (sustituto libre de Helvetica Neue) en minúsculas + Ca
 3. Motion blur mientras algo se mueve.
 4. Zonas seguras de la plataforma (Instagram: x 60–930, y 220–1500).
 5. Identidad de la marca: fuentes, colores y lo que nunca se hace.
+
+## Catálogo de 10 efectos (para que no se vea plano)
+
+`efectos.tsx`: rompe el marco, la cámara atraviesa una palabra, letras de cristal 3D, órbita, interfaces flotantes, muro de titulares, celular con vida, gráfico que crece, garabatos vivos y zoom digital. 3–5 por reel, uno por sección, detrás de la persona y con los criterios de animación. Detalle en la skill.
