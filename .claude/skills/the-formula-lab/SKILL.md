@@ -56,6 +56,8 @@ Pau los adoptó de una referencia (reel "5 criterios que le debes dar a Claude p
 
 **En código:** `import {slideLeft, slideUp, fadeIn, EASE, ZONA_SEGURA, dentroDeZona} from '../movimiento';` → `style={slideUp(frame, t0, {salida: hasta})}`. El texto que se escribe letra por letra (con tecla) sigue permitido, porque no es animación de movimiento; cada palabra que aparece puede entrar con `fadeIn`.
 
+**Velocidad (Pau, dic 2026):** las apariciones de 0.45 s se sienten lentas. En textos, tarjetas, burbujas y pendientes usa `POP` (`{dur: 0.2, distancia: 28}` de `movimiento.ts`): rápido como un pop pero sin rebote. Los dibujos (garabato, resaltador, palomita) van en 0.25–0.3 s.
+
 ## Catálogo de 10 efectos para que el video no se vea plano (obligatorio pensarlo en TODOS los videos)
 
 Referencia de Pau (reel DfDOvols8DU, nov 2026). Código listo en `editor-video/src/efectos.tsx` (copia en `codigo/` de cada repo de marca). Cada reel nuevo usa **un efecto por sección del guion** (en un reel de 30 s salen 5–8), cada uno donde ilustre lo que se dice y nunca dos a la vez y siempre con los colores/fuentes de la marca:
@@ -184,3 +186,7 @@ Acercamientos por frase (jump cuts) alternando 1.0 / 1.12–1.14, con empujoncit
 - Subtítulos con cajas de color o efectos que compiten con los gráficos.
 - Stickers encima de ella (siempre detrás de su silueta).
 - Demasiados cortes muy rápidos (reel 03 v1 tenía 30+ en 34 s): máximo ~1 corte cada 2 s, sin ráfagas de cortes de menos de 1 s; barrido solo al abrir una sección.
+
+## Sonidos en videos sin cara (reel 05)
+
+Pau no quiso risers, engranes, flashes ni obturador en el explicativo. Lenguaje único: `sfx/pop-1..3` (pop corto sintetizado) en cada aparición, `sfx/burbuja` en el chat y `sfx/palomita` en el planner. Bajitos (0.3–0.45) porque va voz en off encima.
